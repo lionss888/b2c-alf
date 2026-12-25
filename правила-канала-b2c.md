@@ -4,8 +4,8 @@
 
 Этот файл не заменяет Storybook Core и не заменяет skill Core. Он говорит, как вести розницу поверх общей библиотеки.
 
-Исходники Core только читать. Снимок kit в этом пакете: [`Код/b2c-kit/README.md`](Код/b2c-kit/README.md).
-Skill канала: [`Сопроводительные_материалы/агент/6-агенты/b2c-channel/SKILL.md`](Сопроводительные_материалы/агент/6-агенты/b2c-channel/SKILL.md). Как человеку работать с агентом канала: [`Сопроводительные_материалы/человек/6-агенты/как-подключить-skill.md`](Сопроводительные_материалы/человек/6-агенты/как-подключить-skill.md). В репозитории kit тот же контракт лежит в `RULES.md`, `AGENTS.md` и `.agents/skills/b2c-channel/SKILL.md`.
+Исходники Core только читать. Снимок kit в этом пакете: [`b2c-kit/README.md`](b2c-kit/README.md).
+Skill канала: [`b2c-kit/.agents/skills/b2c-channel/SKILL.md`](b2c-kit/.agents/skills/b2c-channel/SKILL.md). Короткий контракт для агента: [`b2c-kit/AGENTS.md`](b2c-kit/AGENTS.md). В репозитории kit тот же контракт лежит в `RULES.md`, `AGENTS.md` и `.agents/skills/b2c-channel/SKILL.md`.
 
 ## Кто читает
 
@@ -166,6 +166,7 @@ Skill Core советует `CDNIcon`, когда имя иконки прихо
 
 ## Что открыть дальше
 
-1. Иконки и `CDNIcon`: [`иконки-cdn.md`](иконки-cdn.md)
-2. Прототип kit: [`Код/b2c-kit/README.md`](Код/b2c-kit/README.md)
-3. Если нужно углубиться: [`Сопроводительные_материалы/как-читать.md`](Сопроводительные_материалы/как-читать.md)
+1. Иконки и `CDNIcon`: раздел «Иконки» в [`b2c-kit/README.md`](b2c-kit/README.md)
+2. Заявка с кодом правки `CDNIcon`: [`заявка-cdn-icon/README.md`](заявка-cdn-icon/README.md)
+3. Прототип kit: [`b2c-kit/README.md`](b2c-kit/README.md)
+4. Карта репозитория: [`README.md`](README.md)
