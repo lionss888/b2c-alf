@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<script>
+try {
+  window.localStorage.getItem('x')
+} catch (e) {
+  const store = new Map()
+  const shim = {
+    getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => { store.set(k, String(v)) },
+    removeItem: (k) => { store.delete(k) },
+    clear: () => { store.clear() },
+    key: (i) => Array.from(store.keys())[i] ?? null,
+    get length() { return store.size },
+  }
+  Object.defineProperty(window, 'localStorage', { value: shim, configurable: true })
+}
+</script>
+<meta charset="utf-8">
+<style>
+  :root { font-family: var(--font-family, Inter, sans-serif); color: var(--figma-color-text); background: var(--figma-color-bg); font-size: 12px }
+  html,body { margin: 0; height: auto; min-height: 0 }
+  [hidden] { display:none !important }
+  fig-footer { background: var(--figma-color-bg) }
+  .hero { padding: 15px 12px 7px }
+  .eyebrow { color: var(--figma-color-text-secondary); font-size: 10px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase }
+  h1 { margin: 3px 0 5px; font-size: 19px; line-height: 24px; letter-spacing: -.02em }
+  p { margin: 0; line-height: 1.45 }
+  .muted { color: var(--figma-color-text-secondary) }
+  .categories { display:flex; flex-wrap:wrap; gap:4px; padding: 2px 12px 8px }
+  .chips { display: flex; gap: 4px; flex-wrap: wrap; padding: 0 12px 8px }
+  .summary { display:flex; align-items:center; justify-content:space-between; padding: 8px 12px 4px; min-height: 22px }
+  .catalog { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; padding: 3px 10px 12px; max-height: 300px; overflow:auto }
+  .catalog fig-card { cursor: pointer; min-width: 0; background: var(--figma-color-bg-secondary); border-radius: 8px }
+  .catalog fig-card:focus-visible { outline: 2px solid var(--figma-color-bg-brand); outline-offset:-2px }
+  .thumb { width:100%; height:64px; display:grid; place-items:center; overflow:hidden; border-radius:6px; background: var(--figma-color-bg-secondary) }
+  .thumb img { display:block; width:auto; max-width:calc(100% - 8px); max-height: 100%; object-fit:contain }
+  fig-card fig-footer { border: 0; background: transparent; padding: 5px 2px 2px; display:block }
+  .card-title { display:block; font-size:11px; line-height:14px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .card-subtitle { font-size:10px; color:var(--figma-color-text-secondary) }
+  .empty { padding: 12px 14px 20px }
+  .preview { height: 144px; box-sizing:border-box; margin: 8px 12px 10px; border:1px solid var(--figma-color-border); border-radius:8px; overflow:hidden; display:grid; place-items:center; background:var(--figma-color-bg-secondary) }
+  .preview img { display:block; max-width:100%; max-height:136px; object-fit:contain }
+  .detail-head { padding:0 12px 3px; overflow-wrap:anywhere }
+  .preview-caption { padding:0 12px 8px; font-size:11px }
+  .flow-steps { margin:0 12px 8px; padding:8px 10px; border:1px solid var(--figma-color-border); border-radius:8px }
+  .flow-steps h2 { margin:0 0 5px; font-size:12px }
+  .flow-steps ol { margin:0; padding-inline-start:23px; max-height:122px; overflow:auto; overscroll-behavior:contain }
+  .flow-steps li { padding:3px 6px 3px 0; line-height:1.4; overflow-wrap:anywhere }
+  .flow-steps li::marker { color:var(--figma-color-text-secondary) }
+  .tags { display:flex; gap:4px; flex-wrap:wrap; padding:7px 0 3px }
+  .tag { background:var(--figma-color-bg-secondary); border:1px solid var(--figma-color-border); border-radius:20px; padding:2px 6px; color:var(--figma-color-text-secondary); font-size:10px }
+  #help { font-size:11px; padding:8px 12px; color:var(--figma-color-text-secondary) }
+  #status { min-width:0; font-size:11px; overflow-wrap:anywhere }
+  #status.error { color:var(--figma-color-text-danger,var(--figma-color-text)) }
+</style>
+</head>
+<body>
+<div id="plugin-root">
+  <section id="browse">
+    <div class="hero"><div class="eyebrow">ALF-a</div><h1>Каталог макетов</h1><p class="muted">Компоненты, шаблоны, экраны и сценарии.</p></div>
+    <fig-content>
+      <fig-field direction="vertical"><label>Что создать</label><fig-input-text id="query" type="search" full placeholder="Например, подключение подписки" value=""></fig-input-text></fig-field>
+      <div class="categories" id="categories" role="group" aria-label="Разделы каталога">
+        <fig-button data-category="all" variant="primary" size="compact" aria-pressed="true">Все</fig-button>
+        <fig-button data-category="components" variant="secondary" size="compact" aria-pressed="false">Компоненты</fig-button>
+        <fig-button data-category="templates" variant="secondary" size="compact" aria-pressed="false">Шаблоны</fig-button>
+        <fig-button data-category="screens" variant="secondary" size="compact" aria-pressed="false">Экраны</fig-button>
+        <fig-button data-category="flows" variant="secondary" size="compact" aria-pressed="false">Сценарии</fig-button>
+      </div>
+      <div class="chips" id="suggestions" aria-label="Подсказки"></div>
+      <fig-group id="filters" name="Фильтры" collapsible compact></fig-group>
+      <div class="chips" id="active" hidden></div>
+      <div class="summary"><strong id="count" aria-live="polite">Каталог</strong><fig-button id="reset" variant="ghost" size="compact" hidden>Сбросить</fig-button></div>
+      <div class="catalog" id="cards" aria-label="Результаты"></div>
+      <p class="empty muted" id="empty" aria-live="polite">Загружаю каталог…</p>
+    </fig-content>
+  </section>
+  <section id="details" hidden>
+    <fig-header><fig-button id="back" variant="ghost" size="compact">← К каталогу</fig-button></fig-header>
+    <div class="preview" id="preview" aria-label="Предпросмотр"><fig-spinner></fig-spinner></div>
+    <p class="preview-caption muted" id="previewCaption" hidden>На миниатюре — фрагмент карты переходов.</p>
+    <div class="detail-head"><div id="detailKind" class="eyebrow"></div><h1 id="detailName"></h1><p class="muted" id="detailNote"></p><div class="tags" id="tags"></div></div>
+    <fig-content>
+      <fig-field id="titleField" direction="vertical"><label>Заголовок макета</label><fig-input-text id="title" value="" full></fig-input-text></fig-field>
+      <section class="flow-steps" id="flowSteps" aria-labelledby="flowStepsTitle" hidden>
+        <h2 id="flowStepsTitle">Экраны сценария</h2>
+        <ol id="stepList" tabindex="0" aria-labelledby="flowStepsTitle"></ol>
+      </section>
+      <fig-group id="blocks" name="Состав макета" compact></fig-group>
+      <p id="help">Экземпляры сохраняют связь с дизайн-системой.</p>
+    </fig-content>
+  </section>
+  <fig-footer sticky><label id="status" aria-live="polite">Выберите карточку</label><fig-button id="insert" type="submit" disabled>Вставить</fig-button></fig-footer>
+</div>
+<script>
+  const ALF_A_TAG = 'ALF-a'
+  const by = (id) => document.getElementById(id)
+  const send = (message) => parent.postMessage({pluginMessage:message}, '*')
+  const el = (type, text, className) => {
+    const node = document.createElement(type)
+    if (text) node.textContent = text
+    if (className) node.className = className
+    return node
+  }
+  const dims = [['kind','Тип материала'], ['scenario','Тип сценария'], ['user','Тип пользователя'], ['view','Вид представления']]
+  const state = { items:[], labels:{}, query:'', category:'all', filters:{}, selected:null, choices:{}, pending:false, preview:0 }
+  const categoryButtons = [...by('categories').querySelectorAll('[data-category]')]
+  const cards = new Map(), thumbs = new Map(), requested = new Set()
+  const viewport = new IntersectionObserver((entries) => {
+    for(const e of entries) if(e.isIntersecting) {
+      const id=e.target.dataset.id
+      viewport.unobserve(e.target)
+      if (!requested.has(id)) { requested.add(id);send({type:'thumb',id}) }
+    }
+  }, {root:by('cards'),rootMargin:'70px'})
+  const normal = (s) => String(s).toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}\s]+/gu,' ').trim()
+  const stop = new Set(['для','из','и','с','в','на','сделай','собери','создай','добавь','мне','экран','секцию','покажи','нужен','нужна'])
+  const aliases = /^(email|e mail|e-mail|почта|почту)$/i
+  function rank(item, query) {
+    const terms = normal(query).split(/\s+/).filter(w => w.length > 1 && !stop.has(w)).slice(0,12)
+    if (!terms.length) return 1
+    const title = normal(item.title)
+    const other = normal([item.note,item.kind,item.terms,...item.scenario,...item.user,...item.view].join(' '))
+    const steps = normal(Array.isArray(item.steps) ? item.steps.join(' ') : '')
+    let total = 0
+    for (const term of terms) {
+      const t = aliases.test(term) ? 'почт' : term
+      const stem = t.length > 5 ? t.slice(0,t.length-2) : t
+      if (title.includes(t)) total += 6
+      else if (title.includes(stem)) total += 4
+      else if (other.includes(t) || (stem.length > 3 && other.includes(stem))) total += 2
+      else if (steps.includes(t) || (stem.length > 3 && steps.includes(stem))) total += 1
+    }
+    const kind = normal(query).match(/\b(screen|section|component)\b|экран|секци|компонент/)
+    if (kind && total && ((/screen|экран/.test(kind[0]) && item.kind === 'Экран') || (/section|секци/.test(kind[0]) && item.kind === 'Секция') || (/component|компонент/.test(kind[0]) && item.kind === 'Компонент'))) total += 3
+    return total
+  }
+  function options(id,label,values,value,onChange) {
+    const field=el('fig-field')
+    field.setAttribute('direction','vertical')
+    const control=el('fig-dropdown')
+    control.id=id
+    control.setAttribute('label',label)
+    control.setAttribute('full','')
+    for (const [key,text] of values) {
+      const option=el('option',text)
+      option.value=key
+      if (key===value) option.selected=true
+      control.append(option)
+    }
+    control.setAttribute('value',value)
+    control.addEventListener('change',event=>onChange(typeof event.detail==='string'?event.detail:control.value))
+    field.append(el('label',label),control)
+    return field
+  }
+  function tagsFor(item,dim) { return dim==='kind' ? [item.kind] : item[dim] }
+  function categoryFor(item) {
+    if (item.reference && !item.copy || item.kind === 'Справка') return 'reference'
+    if (item.kind === 'Компонент') return 'components'
+    if (item.kind === 'Экран') return 'screens'
+    if (item.kind === 'Сценарий') return 'flows'
+    if (['Шаблон','Секция','Промоблок','Каркас'].includes(item.kind)) return 'templates'
+    return 'all'
+  }
+  function inCategory(item, category) { return category === 'all' || categoryFor(item) === category }
+  function setCategory(category) {
+    state.category = category
+    if (state.filters.kind && !state.items.some(item => inCategory(item, category) && item.kind === state.filters.kind)) delete state.filters.kind
+    for (const button of categoryButtons) {
+      const active = button.dataset.category === category
+      button.setAttribute('variant', active ? 'primary' : 'secondary')
+      button.setAttribute('aria-pressed', String(active))
+    }
+    renderFilters()
+    renderList()
+  }
+  for (const button of categoryButtons) button.addEventListener('click', () => setCategory(button.dataset.category))
+  function renderFilters() {
+    by('filters').replaceChildren()
+    for (const [key,label] of dims) {
+      const members=key==='kind'?state.items.filter(item=>inCategory(item,state.category)):state.items
+      const terms=[...new Set(members.flatMap(item=>tagsFor(item,key)))].sort((a,b)=>a.localeCompare(b,'ru'))
+      by('filters').append(options('f-'+key,label,[['','Любой'],...terms.map(t=>[t,t])],state.filters[key]||'',v=>{state.filters[key]=v;renderList()}))
+    }
+  }
+  function setFilter(key,value) { state.filters[key]=value;renderFilters();renderList() }
+  function chip(label, action) {
+    const b=el('fig-button',label)
+    b.setAttribute('variant','secondary')
+    b.setAttribute('size','compact')
+    b.addEventListener('click',action)
+    return b
+  }
+  function thumbContent(holder,src,loading) {
+    holder.replaceChildren()
+    if (src) {
+      const img=el('img');img.alt='';img.src=src;holder.append(img)
+    } else if (loading) {
+      const spinner=el('fig-spinner'); spinner.setAttribute('size','small');holder.append(spinner)
+    } else { holder.append(el('span','Нет миниатюры','muted')) }
+  }
+  function makeCard(item) {
+    const card=el('fig-card'); card.dataset.id=item.id; card.setAttribute('aria-label',item.title+', '+item.kind.toLowerCase());card.setAttribute('role','button');card.tabIndex=0
+    const thumb=el('div',null,'thumb');thumbContent(thumb,thumbs.get(item.id),!thumbs.has(item.id))
+    const footer=el('fig-footer');footer.setAttribute('borderless','');footer.append(el('span',item.title,'card-title'),el('span',item.kind+' · '+ALF_A_TAG,'card-subtitle'))
+    card.append(thumb,footer)
+    card.addEventListener('click',()=>openDetail(item));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(item)}})
+    return {card,thumb}
+  }
+  function renderList() {
+    if (!state.items.length) return
+    const visible=state.items.map(item=>({item,score:rank(item,state.query)})).filter(({item,score})=>score>0&&inCategory(item,state.category)&&dims.every(([k])=>!state.filters[k]||tagsFor(item,k).includes(state.filters[k]))).sort((a,b)=>b.score-a.score).map(v=>v.item)
+    const active=dims.filter(([k])=>state.filters[k]);by('active').replaceChildren(...active.map(([k])=>chip(state.filters[k]+' ×',()=>setFilter(k,''))))
+    by('active').hidden=!active.length
+    by('reset').hidden=state.category==='all'&&!active.length&&!state.query
+    const query=normal(state.query)
+    const suggested=[...new Map(visible.flatMap(item=>dims.slice(1).flatMap(([key])=>tagsFor(item,key).map(name=>[key+'|'+name,{key,name}])))).values()].filter(({key,name})=>!state.filters[key]&&(!query || query.split(/\s+/).some(t=>t.length>2&&normal(name).includes(t.slice(0,Math.max(3,t.length-2))))))
+    const fallback=[{key:'scenario',name:'Подключение подписки'},{key:'scenario',name:'Продажа продукта'},{key:'scenario',name:'Настройки'},{key:'scenario',name:'Работа с заявками'}].filter(({key,name})=>!state.filters[key]&&visible.some(item=>tagsFor(item,key).includes(name)))
+    const suggestions=(suggested.length&&query?suggested:fallback).slice(0,3)
+    by('suggestions').replaceChildren(...suggestions.map(({key,name})=>chip(name,()=>setFilter(key,name))))
+    by('suggestions').hidden=!suggestions.length
+    by('count').textContent='Результаты · '+visible.length
+    by('empty').hidden=Boolean(visible.length)
+    by('empty').textContent='Ничего не найдено. Попробуйте «выбор тарифа» или снимите фильтр.'
+    viewport.disconnect()
+    by('cards').replaceChildren(...visible.map(item=>{
+      if (!cards.has(item.id)) cards.set(item.id,makeCard(item))
+      return cards.get(item.id).card
+    }))
+    for(const item of visible) if(!requested.has(item.id)) viewport.observe(cards.get(item.id).card)
+  }
+  function setStatus(text,error=false) { by('status').textContent=text;by('status').classList.toggle('error',error) }
+  function payload() { return {id:state.selected.id,choices:state.choices,title:by('titleField').hidden?'':by('title').value||''} }
+  function refreshPreview() {
+    if (!state.selected) return
+    const holder=by('preview')
+    thumbContent(holder,thumbs.get(state.selected.id),true)
+    send({type:'preview',request:++state.preview,data:payload()})
+  }
+  function openDetail(item,restored) {
+    if (state.pending) return
+    state.selected=item
+    state.choices={}
+    by('browse').hidden=true;by('details').hidden=false
+    by('detailKind').textContent=item.kind;by('detailName').textContent=item.title;by('detailNote').textContent=item.note
+    by('tags').replaceChildren(...[ALF_A_TAG,...item.scenario,...item.user,...item.view].map(t=>el('span',t,'tag')))
+    const flow = item.kind === 'Сценарий'
+    const steps = flow && Array.isArray(item.steps) ? item.steps.filter(step=>typeof step==='string'&&step.trim()) : []
+    by('flowSteps').hidden = steps.length === 0
+    by('previewCaption').hidden = !flow
+    by('stepList').replaceChildren(...steps.map(step=>el('li',step)))
+    by('stepList').scrollTop = 0
+    by('titleField').hidden=Boolean(flow||item.asset||item.reference||item.kind==='Компонент')
+    by('title').value=item.title
+    by('title').setAttribute('value',item.title)
+    by('blocks').setAttribute('name',item.id==='alfaPlus'?'Адаптивный каркас':item.kind==='Компонент'?'Варианты':'Состав макета')
+    by('help').textContent=item.id==='alfaPlus'?'Плагин заполнит шапку, вводную зону, основную область и подвал. Каркас останется связан с оригиналом.':'Экземпляры сохраняют связь с дизайн-системой.'
+    by('blocks').replaceChildren()
+    by('blocks').hidden=!item.blocks.some(block=>block.options.length>1||block.optional)
+    for(const block of item.blocks) {
+      const values=block.options.map(k=>[k,state.labels[k]||k])
+      if (block.optional) values.push(['none','Не добавлять'])
+      const remembered=restored&&restored.choices[block.id]
+      const value=values.some(([key])=>key===remembered)?remembered:values[0][0]
+      state.choices[block.id]=value
+      if(values.length>1) by('blocks').append(options('slot-'+block.id,block.label,values,value,v=>{state.choices[block.id]=v;refreshPreview()}))
+    }
+    by('insert').textContent=item.reference&&!item.copy?'Открыть источник':item.copy?'Вставить копию':flow?'Собрать сценарий':item.asset||item.kind==='Компонент'?'Вставить':item.kind==='Экран'?'Собрать экран':item.kind==='Шаблон'?'Вставить шаблон':'Собрать макет'
+    if (flow) by('help').textContent='На холсте появятся карта со стрелками и пронумерованные экраны.'
+    if (item.reference&&!item.copy) by('help').textContent='Этот материал открывается на холсте, но не вставляется в макет.'
+    by('insert').removeAttribute('disabled');setStatus(state.selected.reference&&!state.selected.copy?'Справочный материал':'На текущую страницу')
+    refreshPreview()
+  }
+  by('title').addEventListener('change',refreshPreview)
+  by('query').addEventListener('input',e=>{state.query=String(typeof e.detail==='string'?e.detail:by('query').value||'').slice(0,140);renderList()})
+  by('reset').addEventListener('click',()=>{state.query='';state.filters={};by('query').value='';by('query').setAttribute('value','');setCategory('all')})
+  by('back').addEventListener('click',()=>{
+    if (state.pending) return
+    const old=state.selected
+    state.selected=null;state.preview++
+    by('details').hidden=true;by('browse').hidden=false;by('insert').setAttribute('disabled','');setStatus('Выберите карточку')
+    if (old && cards.has(old.id)) cards.get(old.id).card.focus()
+  })
+  by('insert').addEventListener('click',()=>{
+    if (!state.selected||state.pending) return
+    state.pending=true;by('insert').setAttribute('disabled','');by('back').setAttribute('disabled','');setStatus(state.selected.reference&&!state.selected.copy?'Открываю…':'Добавляю…');send({type:'run',data:payload()})
+  })
+  window.addEventListener('message',event=>{
+    const msg=event.data&&event.data.pluginMessage
+    if(!msg)return
+    if(msg.type==='catalog'){
+      state.items=msg.items;state.labels=msg.labels;renderFilters();renderList()
+      if (msg.restored) {const item=state.items.find(row=>row.id===msg.restored.id);if(item)openDetail(item,msg.restored)}
+    }
+    if(msg.type==='thumb') { thumbs.set(msg.id,msg.src);const c=cards.get(msg.id);if(c)thumbContent(c.thumb,msg.src,false) }
+    if(msg.type==='preview'&&msg.request===state.preview){thumbContent(by('preview'),msg.src,false);if(msg.message)setStatus(msg.message,true);else if(!state.pending)setStatus(state.selected.reference&&!state.selected.copy?'Справочный материал':'На текущую страницу')}
+    if(msg.type==='done'||msg.type==='failed') { state.pending=false;by('insert').removeAttribute('disabled');by('back').removeAttribute('disabled');setStatus(msg.message||'Добавлено на холст',msg.type==='failed') }
+  })
+  let lastHeight=0
+  const root=by('plugin-root')
+  new ResizeObserver(()=>{const height=Math.ceil(root.getBoundingClientRect().height);if(height!==lastHeight){lastHeight=height;send({type:'resize',height})}}).observe(root)
+  send({type:'ready'})
+</script>
+</body>
+</html>

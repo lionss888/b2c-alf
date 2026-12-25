@@ -1,0 +1,18 @@
+{
+  "name": "Конструктор макетов Alfa",
+  "id": "8966b8df-bd0a-43a3-affe-14998c719489",
+  "api": "1.0.0",
+  "main": "code.js",
+  "documentAccess": "dynamic-page",
+  "editorType": [
+    "figma"
+  ],
+  "isTool": true,
+  "relaunchButtons": [
+    {
+      "command": "8966b8df-bd0a-43a3-affe-14998c719489",
+      "name": "Конструктор макетов Alfa"
+    }
+  ],
+  "ui": "ui.html"
+}

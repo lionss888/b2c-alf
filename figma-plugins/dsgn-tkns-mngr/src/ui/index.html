@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Design Tokens Manager</title>
+  <style>__STYLES__</style>
+</head>
+<body>
+  <div class="app">
+    <nav class="nav" aria-label="Primary">
+      <div class="brand">Design Tokens Manager</div>
+      <button type="button" data-tab="browse" class="active">Browse</button>
+      <button type="button" data-tab="canvas">Canvas</button>
+      <button type="button" data-tab="import">Import</button>
+      <button type="button" data-tab="export">Export</button>
+      <button type="button" data-tab="settings">Settings</button>
+    </nav>
+
+    <div class="main">
+      <div id="preflight" class="preflight hidden" role="status"></div>
+
+      <section id="screen-browse" class="screen active">
+        <div class="search-panel">
+          <div class="search-row">
+            <input
+              id="search"
+              type="search"
+              class="search-input"
+              placeholder="Search tokens by name, path, or description…"
+              aria-label="Search tokens"
+              autofocus
+            />
+            <span id="result-count" class="result-count muted" aria-live="polite">0 of 0</span>
+          </div>
+          <div class="filter-row">
+            <label class="filter-field">Type
+              <select id="type-filter" aria-label="Filter by type">
+                <option value="">All types</option>
+                <option value="COLOR">COLOR</option>
+                <option value="FLOAT">FLOAT</option>
+                <option value="STRING">STRING</option>
+                <option value="BOOLEAN">BOOLEAN</option>
+              </select>
+            </label>
+            <label class="filter-field">Layer
+              <select id="layer-filter" aria-label="Filter by layer">
+                <option value="">All layers</option>
+                <option value="primitive">primitive</option>
+                <option value="semantic">semantic</option>
+                <option value="component">component</option>
+                <option value="untagged">untagged</option>
+              </select>
+            </label>
+            <label class="filter-field">Collection
+              <select id="collection-filter" aria-label="Filter by collection"></select>
+            </label>
+            <label class="filter-field">Sort
+              <select id="sort-key" aria-label="Sort tokens">
+                <option value="name-asc">Name A–Z</option>
+                <option value="name-desc">Name Z–A</option>
+                <option value="path">Path</option>
+                <option value="type">Type</option>
+                <option value="layer">Layer</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="toolbar toolbar-secondary">
+          <div class="seg" data-view>
+            <button type="button" data-view="free" class="active">Free</button>
+            <button type="button" data-view="structured">Structured</button>
+          </div>
+          <span class="toolbar-spacer"></span>
+          <button type="button" class="ghost" id="btn-refresh">Refresh</button>
+          <button type="button" class="ghost" id="btn-link-alias">Link alias</button>
+          <button type="button" class="ghost" id="btn-create-collection">+ Collection</button>
+          <button type="button" class="ghost" id="btn-create-mode">+ Mode</button>
+          <button type="button" class="primary" id="btn-create-token">+ Token</button>
+        </div>
+        <div id="link-banner" class="link-banner hidden" role="status"></div>
+        <div class="content">
+          <div class="panel" id="token-tree"></div>
+          <aside class="panel inspector" id="inspector">
+            <p class="muted">Select a token to inspect and edit values, aliases, and layer.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="screen-canvas" class="screen">
+        <div class="toolbar">
+          <button type="button" class="ghost" id="btn-sel-refresh">Refresh selection</button>
+          <label class="field" style="margin:0;min-width:140px">Bind COLOR to
+            <select id="bind-target">
+              <option value="fill">Fill</option>
+              <option value="stroke">Stroke</option>
+            </select>
+          </label>
+          <button type="button" class="primary" id="btn-bind" disabled>Bind selected token</button>
+        </div>
+        <div class="panel" style="padding:12px" id="canvas-panel">
+          <p class="muted">Select a layer on the canvas to inspect bound tokens.</p>
+        </div>
+      </section>
+
+      <section id="screen-import" class="screen">
+        <div class="toolbar">
+          <label class="field" style="margin:0;min-width:160px">Description format
+            <select id="import-format">
+              <option value="dtcg">DTCG</option>
+              <option value="tokens-studio">Tokens Studio</option>
+              <option value="style-dictionary">Style Dictionary</option>
+            </select>
+          </label>
+          <label class="row" style="flex:0;gap:6px;color:var(--muted)">
+            <input type="checkbox" id="skip-conflicts" checked /> Skip conflicts
+          </label>
+          <button type="button" class="ghost" id="btn-diff">Dry-run diff</button>
+          <button type="button" class="primary" id="btn-apply">Apply</button>
+        </div>
+        <div id="import-drop" class="drop">Drop a JSON file here or click to choose</div>
+        <input type="file" id="import-file" accept=".json,application/json" class="hidden" />
+        <label class="field" style="margin:0 12px">Or paste JSON
+          <textarea id="import-text" placeholder="{ ... }"></textarea>
+        </label>
+        <div class="diff-list" id="diff-list"></div>
+      </section>
+
+      <section id="screen-export" class="screen">
+        <div class="toolbar">
+          <label class="field" style="margin:0;min-width:140px">Packing
+            <select id="export-packing">
+              <option value="single">Single / combined</option>
+              <option value="per-mode">Per mode + manifest</option>
+            </select>
+          </label>
+          <label class="field" style="margin:0;min-width:140px">Description
+            <select id="export-desc-format">
+              <option value="dtcg">DTCG</option>
+              <option value="tokens-studio">Tokens Studio</option>
+              <option value="style-dictionary">Style Dictionary</option>
+            </select>
+          </label>
+          <button type="button" class="primary" id="btn-export">Download selected</button>
+        </div>
+        <div class="check-grid" id="export-formats"></div>
+        <pre class="preview" id="export-preview">Preview appears after export.</pre>
+      </section>
+
+      <section id="screen-settings" class="screen">
+        <div class="panel" style="padding:12px;max-width:420px">
+          <label class="field">Default description format
+            <select id="set-desc">
+              <option value="dtcg">DTCG</option>
+              <option value="tokens-studio">Tokens Studio</option>
+              <option value="style-dictionary">Style Dictionary</option>
+            </select>
+          </label>
+          <label class="field">Default packing
+            <select id="set-packing">
+              <option value="single">Single</option>
+              <option value="per-mode">Per mode</option>
+            </select>
+          </label>
+          <label class="field">Color output
+            <select id="set-color">
+              <option value="hex">Hex</option>
+              <option value="rgba">RGBA</option>
+            </select>
+          </label>
+          <label class="field">Dimension unit
+            <select id="set-dim">
+              <option value="px">px</option>
+              <option value="raw">raw number</option>
+            </select>
+          </label>
+          <label class="field">CSS variable prefix
+            <input id="set-prefix" type="text" placeholder="e.g. ds-" />
+          </label>
+          <label class="field">Layer convention
+            <select id="set-layer">
+              <option value="prefix">Path prefix (primitive/…)</option>
+              <option value="manual">Manual tag in Inspector</option>
+            </select>
+          </label>
+          <button type="button" class="primary" id="btn-save-settings">Save settings</button>
+        </div>
+      </section>
+
+      <div id="status" class="status-bar" role="status"></div>
+    </div>
+  </div>
+  <script>__SCRIPT__</script>
+</body>
+</html>
