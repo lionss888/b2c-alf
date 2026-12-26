@@ -1,19 +1,26 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import {
+  CORE_COMPONENTS_PIN,
+  CORE_THEMES_PIN,
+  CORE_VARS_PIN,
+} from '../channel-theme/click-theme';
 
 const kitRoot = process.cwd();
-const CORE_PIN_PACKAGES = [
-  '@alfalab/core-components',
-  '@alfalab/core-components-themes',
-  '@alfalab/core-components-vars',
-] as const;
+const CORE_PIN_PACKAGES = {
+  '@alfalab/core-components': CORE_COMPONENTS_PIN,
+  '@alfalab/core-components-themes': CORE_THEMES_PIN,
+  '@alfalab/core-components-vars': CORE_VARS_PIN,
+} as const;
 const FLOATING_PIN = /[\^~]|latest/;
 
 type PackageJson = {
   scripts: Record<string, string>;
-  dependencies: Record<string, string>;
+  dependencies?: Record<string, string>;
+  peerDependencies: Record<string, string>;
   devDependencies: Record<string, string>;
+  exports: Record<string, unknown>;
 };
 
 const readPackageJson = (): PackageJson =>
@@ -33,14 +40,20 @@ describe('kit quality gate', () => {
     );
   });
 
-  it('keeps exact Core pins and a lockfile for the gate', () => {
+  it('keeps exact Core pins in peerDependencies and a lockfile for the gate', () => {
     const packageJson = readPackageJson();
-    for (const packageName of CORE_PIN_PACKAGES) {
-      const pinnedVersion = packageJson.dependencies[packageName];
-      expect(pinnedVersion).toBeDefined();
-      expect(pinnedVersion).not.toMatch(FLOATING_PIN);
+    for (const [packageName, pinnedVersion] of Object.entries(CORE_PIN_PACKAGES)) {
+      expect(packageJson.peerDependencies[packageName]).toBe(pinnedVersion);
+      expect(packageJson.peerDependencies[packageName]).not.toMatch(FLOATING_PIN);
+      expect(packageJson.devDependencies[packageName]).toBe(pinnedVersion);
+      expect(packageJson.dependencies?.[packageName]).toBeUndefined();
     }
     expect(existsSync(resolve(kitRoot, 'package-lock.json'))).toBe(true);
+  });
+
+  it('exports the kit stylesheet on a public package path', () => {
+    const packageJson = readPackageJson();
+    expect(packageJson.exports['./index.css']).toBe('./dist/index.css');
   });
 
   it('documents the named gate in README.md and RULES.md', () => {

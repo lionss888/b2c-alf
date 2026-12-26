@@ -4,7 +4,7 @@
 
 ### Patch Changes
 
-- CDNIcon sanitizes downloaded SVG before cache and render, and treats non-2xx responses as load failures.
+- CDNIcon очищает скачанный SVG до кэша и отрисовки и считает ответ не 2xx ошибкой загрузки.
 
 ## 7.1.10
 

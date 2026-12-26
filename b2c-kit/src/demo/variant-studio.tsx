@@ -1,4 +1,5 @@
 import { useMemo, useState, type FC } from 'react';
+import { Typography } from '@alfalab/core-components/typography';
 import { AccountCell } from '../account-cell/account-cell';
 import { AccountSelectField } from '../account-select-field/account-select-field';
 import { AIRBAR_OPEN_QUESTION } from '../airbar/airbar-open-question';
@@ -57,7 +58,9 @@ export const VariantStudio: FC<VariantScreenProps> = ({ onScreenChange }) => {
                 setSheetOpen(item.id === 'sheet');
               }}
             >
-              <span className="studio-item-title">{item.label}</span>
+              <Typography.Text className="studio-item-title" view="primary-medium" weight="medium">
+                {item.label}
+              </Typography.Text>
               <span className="studio-item-hint">{item.hint}</span>
             </button>
           ))}

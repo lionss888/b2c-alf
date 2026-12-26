@@ -10,9 +10,9 @@ Pin архива остаётся `@alfalab/core-components@50.48.0`. Пока C
 - ответ не 2xx считается ошибкой загрузки;
 - в `dangerouslySetInnerHTML` попадает только очищенная разметка.
 
-Исходные файлы правки лежат в [`packages/cdn-icon/src`](packages/cdn-icon/src). Их можно перенести в репозиторий Core как patch к `@alfalab/core-components-cdn-icon`.
+Исходные файлы правки лежат в [`packages/cdn-icon/src`](packages/cdn-icon/src). Их можно перенести в репозиторий Core как patch к `@alfalab/core-components-cdn-icon`. Changeset: [`.changeset/cdn-icon-sanitize.md`](.changeset/cdn-icon-sanitize.md).
 
-Проверка в клоне Core:
+Проверка в PR Core, не в этом репозитории:
 
 ```sh
 yarn jest packages/cdn-icon --watchAll=false

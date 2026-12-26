@@ -1,16 +1,44 @@
 import { useEffect, useState, type FC } from 'react';
 import { CardImage } from '@alfalab/core-components/card-image';
-import { toSafeSvgDataUri } from '../svg-sanitize/sanitize-svg-markup';
+import styles from './card-image-cover.module.css';
 
-const FALLBACK_MARKUP =
-  '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200"><rect width="320" height="200" rx="20" fill="#1B1F3B"/><rect x="24" y="28" width="44" height="32" rx="6" fill="#D4B46A"/><circle cx="248" cy="148" r="22" fill="#EF3124"/><circle cx="276" cy="148" r="22" fill="#FF6B4A" fill-opacity="0.85"/></svg>';
-const FALLBACK_SRC = toSafeSvgDataUri(FALLBACK_MARKUP);
+const CARD_IMAGE_READY_TIMEOUT_MS = 1200;
+/**
+ * Temporary hang workaround when CardImage emits neither onLoad nor onError.
+ * Return date: 2027-03-26.
+ */
+const CARD_IMAGE_FALLBACK_ASPECT = 0.63;
 
 export type CardImageCoverProps = {
   cardId?: string;
   width?: number;
   dataTestId?: string;
 };
+
+type CardImageFallbackProps = {
+  width: number;
+  dataTestId: string;
+};
+
+const CardImageFallback: FC<CardImageFallbackProps> = ({ width, dataTestId }) => (
+  <span
+    className={styles.fallback}
+    data-test-id={dataTestId}
+    style={{ width, height: Math.round(width * CARD_IMAGE_FALLBACK_ASPECT) }}
+  >
+    <svg
+      className={styles.fallbackSvg}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 320 200"
+      aria-hidden="true"
+    >
+      <rect className={styles.face} width="320" height="200" rx="20" />
+      <rect className={styles.chip} x="24" y="28" width="44" height="32" rx="6" />
+      <circle className={styles.markPrimary} cx="248" cy="148" r="22" />
+      <circle className={styles.markSecondary} cx="276" cy="148" r="22" fillOpacity="0.85" />
+    </svg>
+  </span>
+);
 
 /**
  * Card image host that consumes Core CardImage.
@@ -27,22 +55,13 @@ export const CardImageCover: FC<CardImageCoverProps> = ({
       if (!isImageReady) {
         setHasImageError(true);
       }
-    }, 1200);
+    }, CARD_IMAGE_READY_TIMEOUT_MS);
     return () => {
       window.clearTimeout(timeoutId);
     };
   }, [isImageReady]);
   if (hasImageError) {
-    return (
-      <img
-        alt=""
-        className="card-image-fallback"
-        data-test-id={dataTestId}
-        src={FALLBACK_SRC}
-        width={width}
-        height={Math.round(width * 0.63)}
-      />
-    );
+    return <CardImageFallback width={width} dataTestId={dataTestId} />;
   }
   return (
     <CardImage

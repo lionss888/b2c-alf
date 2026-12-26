@@ -1,8 +1,6 @@
-export const COVER_SRC =
-  'data:image/svg+xml;utf8,' +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200"><rect width="320" height="200" rx="20" fill="#1B1F3B"/><rect x="24" y="28" width="44" height="32" rx="6" fill="#D4B46A"/><circle cx="248" cy="148" r="22" fill="#EF3124"/><circle cx="276" cy="148" r="22" fill="#FF6B4A" fill-opacity="0.85"/></svg>',
-  );
+import { buildCardCoverSrc } from '../channel-theme/b2c-card-colors';
+
+export const COVER_SRC = buildCardCoverSrc();
 
 export const ACCOUNT_OPTIONS = [
   { id: 'acc-1', type: 'account' as const, text: 'Текущий счёт', amount: 150000 },

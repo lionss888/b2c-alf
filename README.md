@@ -136,4 +136,4 @@ npm run gate
 - поставить `CDNIcon` на экран канала
 - писать в исходники Core
 
-Airbar не реализован. `tab-bar-island` не доказан как airbar.
+Airbar не реализован. `tab-bar-island`

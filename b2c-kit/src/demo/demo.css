@@ -1,3 +1,11 @@
+/*
+ * Demo leftovers without a Core token, kept explicit:
+ * 1px hairline, 44px tab hit area, layout 200/240/280/320/360/640,
+ * breakpoints 1100/840, copy helper -9999px is in demo-copy-text.ts.
+ * strokeWidth 1.8 lives on demo icons. Default CardImageCover width 160
+ * has no --gap-160. Monospace agent example has no kit typography token.
+ */
+
 :root {
   color-scheme: light;
 }
@@ -50,9 +58,6 @@ body {
 
 .gallery-title {
   margin: 0;
-  font-size: 22px;
-  line-height: 1.2;
-  font-weight: 600;
 }
 
 .gallery-switch {
@@ -81,11 +86,12 @@ body {
   font: inherit;
 }
 
-.gallery-tab-icon {
+.gallery-tab-icon,
+.demo-icon {
   display: inline-flex;
   flex: 0 0 auto;
-  width: 24px;
-  height: 24px;
+  width: var(--gap-24);
+  height: var(--gap-24);
 }
 
 .gallery-tab-label {
@@ -171,11 +177,6 @@ body {
   padding: var(--gap-8) 0;
 }
 
-.card-image-fallback {
-  display: block;
-  border-radius: var(--border-radius-12);
-}
-
 .chip-row,
 .action-grid {
   display: flex;
@@ -229,10 +230,6 @@ body {
   padding: var(--gap-12);
   border-radius: var(--border-radius-12);
   font: inherit;
-}
-
-.studio-item-title {
-  font-weight: 600;
 }
 
 .studio-item.is-active .studio-item-hint {
@@ -299,7 +296,7 @@ body {
   margin: 0 0 var(--gap-16);
   padding-top: 0;
   padding-bottom: 0;
-  padding-left: calc(var(--gap-16) + 18px);
+  padding-left: var(--gap-32);
   color: var(--color-light-text-primary);
 }
 
@@ -313,8 +310,6 @@ body {
 
 .studio-agent-kicker {
   padding-bottom: var(--gap-4);
-  font-size: 12px;
-  font-weight: 600;
   color: var(--color-light-text-secondary);
 }
 
@@ -349,23 +344,17 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: var(--gap-8);
-  min-height: 48px;
+  min-height: var(--gap-48);
   padding: var(--gap-4) var(--gap-4) var(--gap-4) var(--gap-16);
 }
 
 .studio-agent-title {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.3;
-  font-weight: 600;
 }
 
 .studio-agent-subtitle {
   margin: 0;
   padding: var(--gap-8) var(--gap-16) 0;
-  font-size: 14px;
-  line-height: 1.3;
-  font-weight: 600;
 }
 
 .studio-agent-block + .studio-agent-block {
@@ -385,7 +374,7 @@ body {
 
 .step-dot {
   flex: 1;
-  height: 4px;
+  height: var(--gap-4);
   border-radius: var(--border-radius-8);
   background: var(--color-light-neutral-translucent-300);
 }

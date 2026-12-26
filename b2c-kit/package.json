@@ -11,11 +11,15 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./index.css": "./dist/index.css"
   },
   "files": [
     "dist",
     "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
   ],
   "scripts": {
     "dev": "vite",
@@ -27,17 +31,18 @@
     "preview": "vite preview"
   },
   "peerDependencies": {
+    "@alfalab/core-components": "50.48.0",
+    "@alfalab/core-components-themes": "15.2.2",
+    "@alfalab/core-components-vars": "11.6.1",
     "@alfalab/core-components-config": "^1.1.0",
     "@alfalab/core-components-stack-context": "^1.0.1",
     "react": "^16.9.0 || ^17.0.1 || ^18.0.0 || ^19.0.0",
     "react-dom": "^16.9.0 || ^17.0.1 || ^18.0.0 || ^19.0.0"
   },
-  "dependencies": {
+  "devDependencies": {
     "@alfalab/core-components": "50.48.0",
     "@alfalab/core-components-themes": "15.2.2",
-    "@alfalab/core-components-vars": "11.6.1"
-  },
-  "devDependencies": {
+    "@alfalab/core-components-vars": "11.6.1",
     "@alfalab/core-components-config": "^1.1.0",
     "@alfalab/core-components-stack-context": "^1.0.1",
     "@testing-library/jest-dom": "^6.6.3",

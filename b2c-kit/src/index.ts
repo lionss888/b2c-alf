@@ -1,3 +1,5 @@
+import './channel-theme/b2c-tokens.css';
+
 export {
   CLICK_PALETTE_NAME,
   CLICK_THEME_IMPORT,

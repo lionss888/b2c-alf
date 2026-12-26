@@ -3,8 +3,7 @@ import type { FC, SVGProps } from 'react';
 type IconProps = SVGProps<SVGSVGElement>;
 
 const iconProps: IconProps = {
-  width: 24,
-  height: 24,
+  className: 'demo-icon',
   viewBox: '0 0 24 24',
   fill: 'none',
   stroke: 'currentColor',

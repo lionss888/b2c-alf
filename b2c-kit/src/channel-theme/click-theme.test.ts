@@ -16,11 +16,15 @@ const packageJsonPath = resolve(process.cwd(), 'package.json');
 describe('click theme shell', () => {
   it('pins published Core packages and keeps one theme plus bluetint', () => {
     const packageJson = JSON.parse(readFileSync(packageJsonPath, 'utf8')) as {
-      dependencies: Record<string, string>;
+      dependencies?: Record<string, string>;
+      peerDependencies: Record<string, string>;
     };
-    expect(packageJson.dependencies['@alfalab/core-components']).toBe(CORE_COMPONENTS_PIN);
-    expect(packageJson.dependencies['@alfalab/core-components-themes']).toBe(CORE_THEMES_PIN);
-    expect(packageJson.dependencies['@alfalab/core-components-vars']).toBe(CORE_VARS_PIN);
+    expect(packageJson.peerDependencies['@alfalab/core-components']).toBe(CORE_COMPONENTS_PIN);
+    expect(packageJson.peerDependencies['@alfalab/core-components-themes']).toBe(CORE_THEMES_PIN);
+    expect(packageJson.peerDependencies['@alfalab/core-components-vars']).toBe(CORE_VARS_PIN);
+    expect(packageJson.dependencies?.['@alfalab/core-components']).toBeUndefined();
+    expect(packageJson.dependencies?.['@alfalab/core-components-themes']).toBeUndefined();
+    expect(packageJson.dependencies?.['@alfalab/core-components-vars']).toBeUndefined();
     expect(CLICK_THEME_NAME).toBe('click');
     expect(CLICK_PALETTE_NAME).toBe('bluetint');
     expect(CLICK_VARS_IMPORT).toBe('@alfalab/core-components-vars/bundle/click.css');

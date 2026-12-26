@@ -1,10 +1,10 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { buildCardCoverSrc } from '../channel-theme/b2c-card-colors';
 import { assertCoreImport } from '../test/assert-core-import';
 import { ProductCoverCard } from './product-cover-card';
 
-const COVER_SRC =
-  'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100"><rect width="160" height="100" fill="%231a73e8"/></svg>';
+const COVER_SRC = buildCardCoverSrc();
 
 describe('ProductCoverCard', () => {
   it('renders the Core product cover wrapper', () => {
@@ -26,7 +26,6 @@ describe('ProductCoverCard', () => {
     );
     expect(container.querySelector('[data-test-id="cover-lg"]')).not.toBeNull();
   });
-
 
   it('consumes Core ProductCover instead of copying it', () => {
     assertCoreImport(

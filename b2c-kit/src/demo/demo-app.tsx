@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState, type FC, type ReactNode } from 'react';
+import { Typography } from '@alfalab/core-components/typography';
 import { DemoAgentPanel } from './demo-agent-panel';
 import { VARIANTS, VARIANT_IDS, type VariantId } from './demo-fixtures';
 import {
@@ -61,7 +62,15 @@ export const DemoApp: FC = () => {
     <div className="gallery">
       <header className="gallery-bar">
         <div className="gallery-copy">
-          <h1 className="gallery-title">{GALLERY_TITLE}</h1>
+          <Typography.Title
+            className="gallery-title"
+            tag="h1"
+            view="small"
+            font="system"
+            weight="semibold"
+          >
+            {GALLERY_TITLE}
+          </Typography.Title>
           <p className="gallery-summary">{current.summary}</p>
         </div>
         <div className="gallery-switch" role="tablist" aria-label="Варианты демо">

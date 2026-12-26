@@ -6,6 +6,7 @@ const copyWithFallback = (text: string): boolean => {
   field.value = text;
   field.setAttribute('readonly', '');
   field.style.position = 'fixed';
+  // Off-screen helper: no Core spacing token for -9999px.
   field.style.left = '-9999px';
   document.body.appendChild(field);
   field.select();

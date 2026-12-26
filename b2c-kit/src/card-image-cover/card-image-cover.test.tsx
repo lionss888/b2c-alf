@@ -24,7 +24,7 @@ describe('CardImageCover', () => {
     act(() => {
       vi.advanceTimersByTime(1200);
     });
-    expect(container.querySelector('.card-image-fallback')).toBeNull();
+    expect(container.querySelector('[data-test-id="card-image-cover"] svg')).toBeNull();
     expect(container.querySelector('[data-test-id="card-image-cover"]')).not.toBeNull();
   });
 
@@ -35,10 +35,9 @@ describe('CardImageCover', () => {
     act(() => {
       fireEvent.error(image as HTMLImageElement);
     });
-    const fallback = container.querySelector('.card-image-fallback');
+    const fallback = container.querySelector('[data-test-id="cover-error"]');
     expect(fallback).not.toBeNull();
-    expect(fallback?.getAttribute('data-test-id')).toBe('cover-error');
-    expect(fallback?.getAttribute('src')).toContain('image/svg+xml');
+    expect(fallback?.querySelector('svg')).not.toBeNull();
   });
 
   it('shows the local fallback when the Core image does not load in time', () => {
@@ -47,7 +46,9 @@ describe('CardImageCover', () => {
     act(() => {
       vi.advanceTimersByTime(1200);
     });
-    expect(container.querySelector('.card-image-fallback')).not.toBeNull();
+    const fallback = container.querySelector('[data-test-id="card-image-cover"]');
+    expect(fallback).not.toBeNull();
+    expect(fallback?.querySelector('svg')).not.toBeNull();
     unmount();
   });
 

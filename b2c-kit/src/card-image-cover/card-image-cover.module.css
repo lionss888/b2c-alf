@@ -1,0 +1,27 @@
+.fallback {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--border-radius-12);
+}
+
+.fallbackSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.face {
+  fill: var(--b2c-card-face);
+}
+
+.chip {
+  fill: var(--b2c-card-chip);
+}
+
+.markPrimary {
+  fill: var(--color-light-accent-primary);
+}
+
+.markSecondary {
+  fill: var(--b2c-card-mark-secondary);
+}

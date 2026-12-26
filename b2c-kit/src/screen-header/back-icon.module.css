@@ -1,0 +1,5 @@
+.icon {
+  display: block;
+  width: var(--gap-24);
+  height: var(--gap-24);
+}
