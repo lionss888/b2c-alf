@@ -13,10 +13,14 @@ const FLOATING_PIN = /[\^~]|latest/;
 type PackageJson = {
   scripts: Record<string, string>;
   dependencies: Record<string, string>;
+  devDependencies: Record<string, string>;
 };
 
 const readPackageJson = (): PackageJson =>
   JSON.parse(readFileSync(resolve(kitRoot, 'package.json'), 'utf8')) as PackageJson;
+
+const readKitFile = (relativePath: string): string =>
+  readFileSync(resolve(kitRoot, relativePath), 'utf8');
 
 describe('kit quality gate', () => {
   it('names the gate as typecheck, coverage unit, then package build', () => {
@@ -40,7 +44,19 @@ describe('kit quality gate', () => {
   });
 
   it('documents the named gate in README.md and RULES.md', () => {
-    expect(readFileSync(resolve(kitRoot, 'README.md'), 'utf8')).toContain('npm run gate');
-    expect(readFileSync(resolve(kitRoot, 'RULES.md'), 'utf8')).toContain('npm run gate');
+    expect(readKitFile('README.md')).toContain('npm run gate');
+    expect(readKitFile('RULES.md')).toContain('npm run gate');
+  });
+
+  it('builds declarations once and keeps a clean dist without vite-plugin-dts', () => {
+    const packageJson = readPackageJson();
+    const viteConfig = readKitFile('vite.config.ts');
+    const packageLock = readKitFile('package-lock.json');
+    expect(packageJson.devDependencies['vite-plugin-dts']).toBeUndefined();
+    expect(packageLock).not.toContain('vite-plugin-dts');
+    expect(viteConfig).not.toContain('vite-plugin-dts');
+    expect(viteConfig).toContain('emptyOutDir: false');
+    expect(viteConfig).toContain("name: 'clean-kit-dist'");
+    expect(viteConfig).toContain("apply: 'build'");
   });
 });

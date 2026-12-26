@@ -27,10 +27,10 @@ describe('cdn icon channel ban', () => {
 
   it('keeps the channel ban in RULES.md and README.md', () => {
     expect(readFileSync(resolve(process.cwd(), 'RULES.md'), 'utf8')).toContain(
-      'Для розницы `CDNIcon` не использовать.',
+      'Для B2C `CDNIcon` не использовать.',
     );
     expect(readFileSync(resolve(process.cwd(), 'README.md'), 'utf8')).toContain(
-      'Для розницы `CDNIcon` не использовать.',
+      'Для B2C `CDNIcon` не использовать.',
     );
   });
 });
