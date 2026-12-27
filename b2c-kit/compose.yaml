@@ -1,0 +1,14 @@
+services:
+  kit:
+    build: .
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/b2c-kit
+      - kit_node_modules:/b2c-kit/node_modules
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
+
+volumes:
+  kit_node_modules:

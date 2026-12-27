@@ -93,6 +93,13 @@ const createCleanKitDistPlugin = (): Plugin => ({
 
 export default defineConfig({
   plugins: [react(), createCleanKitDistPlugin()],
+  server: {
+    host: '0.0.0.0',
+    port: 5173,
+    watch: {
+      usePolling: process.env.CHOKIDAR_USEPOLLING === 'true',
+    },
+  },
   build: {
     emptyOutDir: false,
     lib: {

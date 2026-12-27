@@ -50,6 +50,12 @@ npm install
 npm run dev
 ```
 
+Либо через Docker из той же папки:
+
+```sh
+docker compose up --build
+```
+
 Demo: `http://localhost:5173`. На странице тема `click` и палитра `bluetint`.
 
 4. Если нужно подключить kit в своё приложение — [`мастер-подключения.md`](мастер-подключения.md).

@@ -79,6 +79,14 @@ npm run dev
 
 Demo: `http://localhost:5173`. Подключаются только `click` и палитра `bluetint`.
 
+Если Node.js ставить не нужно, тот же demo поднимается через Docker. Нужны Docker и Compose.
+
+```sh
+docker compose up --build
+```
+
+Demo то же: `http://localhost:5173`. Остановка: `docker compose down`. Приёмка в контейнере: `docker compose run --rm kit npm run gate`.
+
 ## Контроль качества
 
 Именованный gate kit: `npm run gate`.
@@ -127,4 +135,5 @@ Gate идёт по порядку и останавливается на пер�
 
 1. Airbar не реализован. 
 2. Пакета `airbar` нет. 
-3. Нет десктоп приложения (в работе)
+3. `tab-bar-island` не доказан как airbar и в этот пакет не входит.
+4. Нет десктоп приложения (в работе)
