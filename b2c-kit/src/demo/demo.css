@@ -317,6 +317,13 @@ body {
 }
 
 .studio-agent-lead,
+.studio-copy-back,
+.studio-copy-list,
+.studio-agent-card {
+  flex-shrink: 0;
+}
+
+.studio-agent-lead,
 .studio-agent-purpose,
 .studio-agent-inner,
 .studio-agent-fields,
@@ -392,9 +399,7 @@ body {
 }
 
 .studio-agent-card:last-child {
-  flex: 0 1 auto;
-  min-height: 0;
-  overflow: visible;
+  flex: 0 0 auto;
 }
 
 .studio-agent-card .studio-agent-block {
@@ -476,10 +481,6 @@ body {
   .studio,
   .studio-stage {
     height: auto;
-  }
-
-  .studio-agent-card:last-child {
-    overflow: visible;
   }
 
   .studio {

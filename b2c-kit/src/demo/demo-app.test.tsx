@@ -175,6 +175,15 @@ describe('DemoApp', () => {
     expect(css).not.toContain('width: min(420px, 100%)');
   });
 
+  it('keeps copy cards from shrinking so the side panel can scroll', () => {
+    const css = readFileSync(resolve(process.cwd(), 'src/demo/demo.css'), 'utf8');
+    expect(css).toContain(
+      '.studio-agent-lead,\n.studio-copy-back,\n.studio-copy-list,\n.studio-agent-card {\n  flex-shrink: 0;\n}',
+    );
+    expect(css).toContain('.studio-agent {\n  display: flex;');
+    expect(css).toMatch(/\.studio-agent \{[^}]*overflow: auto;/s);
+  });
+
   it('keeps copy data off the phone canvas and serves it as a separate pane', async () => {
     setTestViewport(PHONE_VIEWPORT);
     window.history.replaceState(null, '', '/?variant=retail');
