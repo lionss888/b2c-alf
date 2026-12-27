@@ -67,5 +67,12 @@ export const useReportScreen = (
       compositionIds: screen.compositionIds,
       contentLines: screen.contentLines,
     });
-  }, [compositionKey, contentKey, onScreenChange, screen.compositionIds, screen.contentLines, screen.title]);
+  }, [
+    compositionKey,
+    contentKey,
+    onScreenChange,
+    screen.compositionIds,
+    screen.contentLines,
+    screen.title,
+  ]);
 };

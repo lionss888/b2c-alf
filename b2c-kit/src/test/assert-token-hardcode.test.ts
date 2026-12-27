@@ -41,7 +41,13 @@ describe('token hardcode allowlist', () => {
   it('throws when a composition stylesheet adds a new hex', () => {
     const srcRoot = mkdtempSync(join(tmpdir(), 'b2c-kit-token-hit-'));
     mkdirSync(join(srcRoot, 'promo-block'));
-    writeFileSync(join(srcRoot, 'promo-block', 'promo-block.module.css'), '.block { color: #fff; }\n', 'utf8');
-    expect(() => assertSrcHasNoUnexpectedHardcode(srcRoot)).toThrow(/promo-block\/promo-block.module.css: #fff/);
+    writeFileSync(
+      join(srcRoot, 'promo-block', 'promo-block.module.css'),
+      '.block { color: #fff; }\n',
+      'utf8',
+    );
+    expect(() => assertSrcHasNoUnexpectedHardcode(srcRoot)).toThrow(
+      /promo-block\/promo-block.module.css: #fff/,
+    );
   });
 });

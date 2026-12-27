@@ -17,17 +17,25 @@ describe('VariantSheets', () => {
     if (selectCloser instanceof HTMLElement) {
       await userEvent.click(selectCloser);
     }
-    await userEvent.click(document.querySelector('[data-test-id="sheet-header-closer"]') as HTMLElement);
+    await userEvent.click(
+      document.querySelector('[data-test-id="sheet-header-closer"]') as HTMLElement,
+    );
     await userEvent.click(screen.getByRole('button', { name: 'Карта' }));
     expect(document.querySelector('[data-test-id="card-image-cover"]')).not.toBeNull();
-    await userEvent.click(document.querySelector('[data-test-id="sheet-header-closer"]') as HTMLElement);
+    await userEvent.click(
+      document.querySelector('[data-test-id="sheet-header-closer"]') as HTMLElement,
+    );
     await userEvent.click(screen.getByRole('button', { name: 'Кэшбэк' }));
     await userEvent.click(screen.getByRole('button', { name: 'Подключить' }));
     expect(screen.getByText('Промо подключено')).toBeInTheDocument();
-    await userEvent.click(document.querySelector('[data-test-id="sheet-header-closer"]') as HTMLElement);
+    await userEvent.click(
+      document.querySelector('[data-test-id="sheet-header-closer"]') as HTMLElement,
+    );
     await userEvent.click(screen.getByRole('button', { name: 'О kit' }));
     expect(screen.getByText(/Airbar остаётся открытым вопросом/)).toBeInTheDocument();
-    await userEvent.click(document.querySelector('[data-test-id="sheet-header-closer"]') as HTMLElement);
+    await userEvent.click(
+      document.querySelector('[data-test-id="sheet-header-closer"]') as HTMLElement,
+    );
     expect(screen.getByRole('button', { name: 'Оплатить' })).toBeInTheDocument();
   });
 });

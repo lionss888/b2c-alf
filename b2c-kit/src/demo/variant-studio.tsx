@@ -62,7 +62,7 @@ export const VariantStudio: FC<VariantScreenProps> = ({ onScreenChange }) => {
             >
               <Typography.Text className="studio-item-title" view="primary-medium" weight="medium">
                 {item.label}
-              </Typography.Text>
+              </Typography.Text>{' '}
               <span className="studio-item-hint">{item.hint}</span>
             </button>
           ))}
@@ -119,9 +119,7 @@ export const VariantStudio: FC<VariantScreenProps> = ({ onScreenChange }) => {
               ) : null}
             </div>
           ) : null}
-          {itemId === 'sheet' ? (
-            <p className="note">Шторка открывается поверх телефона.</p>
-          ) : null}
+          {itemId === 'sheet' ? <p className="note">Шторка открывается поверх телефона.</p> : null}
         </DemoPhone>
       </div>
       <DemoSheet

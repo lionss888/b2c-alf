@@ -3,3 +3,7 @@
   width: 100%;
   max-width: 100%;
 }
+
+.field [class*='typography__secondary'] {
+  color: var(--color-light-text-primary);
+}

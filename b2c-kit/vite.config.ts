@@ -50,8 +50,7 @@ const cleanDistDirectory = (directoryPath: string, relativeDirectory: string): v
     return;
   }
   for (const entryName of readdirSync(directoryPath)) {
-    const relativePath =
-      relativeDirectory === '' ? entryName : `${relativeDirectory}/${entryName}`;
+    const relativePath = relativeDirectory === '' ? entryName : `${relativeDirectory}/${entryName}`;
     cleanDistEntry(join(directoryPath, entryName), toPosixPath(relativePath));
   }
 };
@@ -108,12 +107,7 @@ export default defineConfig({
       fileName: 'index',
     },
     rollupOptions: {
-      external: [
-        'react',
-        'react-dom',
-        'react/jsx-runtime',
-        /^@alfalab\//,
-      ],
+      external: ['react', 'react-dom', 'react/jsx-runtime', /^@alfalab\//],
     },
   },
 });

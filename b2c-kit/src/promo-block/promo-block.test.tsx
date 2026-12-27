@@ -34,7 +34,6 @@ describe('PromoBlock', () => {
     expect(document.querySelector('[data-test-id="promo-custom-action"]')).not.toBeNull();
   });
 
-
   it('consumes Core Button and Typography instead of haptic Promo', () => {
     assertCoreImport('src/promo-block/promo-block.tsx', '@alfalab/core-components/button');
     assertCoreImport('src/promo-block/promo-block.tsx', '@alfalab/core-components/typography');

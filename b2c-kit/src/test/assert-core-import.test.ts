@@ -62,9 +62,9 @@ describe('assertCoreImport', () => {
     const kitPath = writeFixture("import { AccountCell } from '../account-cell/account-cell';\n");
     expect(() => assertCoreImport(corePath, '@alfalab/core-components/button')).not.toThrow();
     expect(() => assertCoreImport(kitPath, '../account-cell/account-cell')).not.toThrow();
-    expect(sourceCopiesCoreSources("import { Button } from '@alfalab/core-components/button';")).toBe(
-      false,
-    );
+    expect(
+      sourceCopiesCoreSources("import { Button } from '@alfalab/core-components/button';"),
+    ).toBe(false);
   });
 });
 
@@ -82,7 +82,11 @@ describe('product src Core copy ban', () => {
     mkdirSync(join(srcRoot, 'test'));
     writeFileSync(join(srcRoot, 'ok.tsx'), 'export const Ok = 1;\n', 'utf8');
     writeFileSync(join(srcRoot, 'ok.test.ts'), "import '../../packages/button/src';\n", 'utf8');
-    writeFileSync(join(srcRoot, 'test', 'helper.ts'), "import '../../packages/input/src';\n", 'utf8');
+    writeFileSync(
+      join(srcRoot, 'test', 'helper.ts'),
+      "import '../../packages/input/src';\n",
+      'utf8',
+    );
     const files = listProductSourceFiles(srcRoot);
     expect(files.some((filePath) => filePath.endsWith('ok.tsx'))).toBe(true);
     expect(files.some((filePath) => filePath.endsWith('.test.ts'))).toBe(false);
@@ -96,6 +100,8 @@ describe('product src Core copy ban', () => {
       "import { NavigationBar } from '../../packages/navigation-bar/src';\n",
       'utf8',
     );
-    expect(() => assertProductSrcHasNoCoreSourceCopy(srcRoot)).toThrow(/must not copy Core sources/);
+    expect(() => assertProductSrcHasNoCoreSourceCopy(srcRoot)).toThrow(
+      /must not copy Core sources/,
+    );
   });
 });

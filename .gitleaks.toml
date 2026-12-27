@@ -1,0 +1,5 @@
+title = "B2C channel secret scan"
+
+[allowlist]
+description = "Figma component keys are public library identifiers, not credentials."
+regexes = ['''const key = '[0-9a-f]{40}\'''']

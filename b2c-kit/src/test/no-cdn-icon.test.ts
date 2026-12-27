@@ -22,7 +22,9 @@ describe('cdn icon channel ban', () => {
       "from '@alfalab/core-components/cdn-icon'",
       'import { CDNIcon }',
     ]);
-    expect(findCdnIconImportHits('CDNIcon is mentioned in a comment without an import')).toEqual([]);
+    expect(findCdnIconImportHits('CDNIcon is mentioned in a comment without an import')).toEqual(
+      [],
+    );
   });
 
   it('keeps the channel ban in RULES.md and README.md', () => {

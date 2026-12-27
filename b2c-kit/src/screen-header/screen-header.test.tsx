@@ -31,6 +31,9 @@ describe('ScreenHeader', () => {
   });
 
   it('consumes Core NavigationBar instead of copying it', () => {
-    assertCoreImport('src/screen-header/screen-header.tsx', '@alfalab/core-components/navigation-bar');
+    assertCoreImport(
+      'src/screen-header/screen-header.tsx',
+      '@alfalab/core-components/navigation-bar',
+    );
   });
 });

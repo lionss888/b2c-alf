@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const DEMO_URL = 'http://127.0.0.1:5173';
+const DEMO_URL = 'http://127.0.0.1:4173';
 
 export default defineConfig({
   testDir: './e2e',
@@ -9,13 +9,14 @@ export default defineConfig({
   retries: 0,
   use: {
     baseURL: DEMO_URL,
+    testIdAttribute: 'data-test-id',
     trace: 'off',
   },
   webServer: {
-    command: 'npm run dev -- --host 127.0.0.1 --port 5173',
+    command: 'npm run build:demo && npm run preview:demo',
     url: DEMO_URL,
     reuseExistingServer: !process.env.CI,
-    timeout: 120000,
+    timeout: 180000,
   },
   projects: [
     {

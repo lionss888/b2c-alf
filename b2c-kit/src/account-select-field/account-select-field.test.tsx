@@ -56,5 +56,6 @@ describe('AccountSelectField', () => {
     expect(field).not.toBeNull();
     expect(css).toContain('min-width: 0');
     expect(css).toContain('max-width: 100%');
+    expect(css).toContain('--color-light-text-primary');
   });
 });

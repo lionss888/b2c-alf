@@ -1,16 +1,34 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const GALLERY_TITLE = 'демонстрационная версия B2C Kit for Core.';
+const BLOCKING_IMPACTS = new Set(['serious', 'critical']);
+
+const expectNoBlockingAxeViolations = async (
+  page: import('@playwright/test').Page,
+): Promise<void> => {
+  const results = await new AxeBuilder({ page }).analyze();
+  const blocking = results.violations.filter((violation) =>
+    BLOCKING_IMPACTS.has(violation.impact ?? ''),
+  );
+  expect(blocking, blocking.map((violation) => violation.id).join(', ')).toEqual([]);
+};
 
 test.describe('kit demo smoke', () => {
-  test('opens the gallery with channel rules and click theme tokens', async ({ page }) => {
+  test('opens the gallery with channel rules, click theme, and bluetint', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { name: GALLERY_TITLE })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Правила канала' })).toBeVisible();
-    const textPrimary = await page.evaluate(() =>
-      getComputedStyle(document.documentElement).getPropertyValue('--color-light-text-primary').trim(),
-    );
-    expect(textPrimary.length).toBeGreaterThan(0);
+    const tokens = await page.evaluate(() => {
+      const styles = getComputedStyle(document.documentElement);
+      return {
+        textPrimary: styles.getPropertyValue('--color-light-text-primary').trim(),
+        accentPrimary: styles.getPropertyValue('--color-light-accent-primary').trim(),
+      };
+    });
+    expect(tokens.textPrimary.length).toBeGreaterThan(0);
+    expect(tokens.accentPrimary.length).toBeGreaterThan(0);
+    await expectNoBlockingAxeViolations(page);
   });
 
   test('switches the five gallery tabs', async ({ page }) => {
@@ -27,16 +45,26 @@ test.describe('kit demo smoke', () => {
     await expect(page.getByRole('heading', { name: 'Обложка продукта' })).toBeVisible();
   });
 
-  test('walks the retail home, payment, and account select', async ({ page }) => {
+  test('walks the retail home, payment, card, promo, and transfer sheet', async ({ page }) => {
     await page.goto('/?variant=retail');
     await expect(page.getByRole('tab', { name: 'Розничный телефон' })).toHaveAttribute(
       'aria-selected',
       'true',
     );
     await expect(page.getByText('Главная').first()).toBeVisible();
-    await expect(page.getByText('Платежи')).toBeVisible();
+    await expect(page.getByText('IVAN IVANOV')).toBeVisible();
+    await page.getByRole('button', { name: 'Подключить' }).click();
+    const promoStatus = page.getByTestId('promo-status');
+    await promoStatus.scrollIntoViewIfNeeded();
+    await expect(promoStatus).toBeVisible();
     await page.getByText('Платежи').click();
     await expect(page.getByText('Откуда списать').first()).toBeVisible();
+    await page.getByRole('textbox').fill('4');
+    await page.getByText('Ещё').click();
+    await page.getByRole('button', { name: 'Открыть шторку перевода' }).click();
+    await expect(page.getByText('Перевод').first()).toBeVisible();
+    await expect(page.locator('[data-test-id="sheet-header-closer"]')).toBeVisible();
+    await expectNoBlockingAxeViolations(page);
   });
 
   test('opens a sheet with the kit sheet header', async ({ page }) => {

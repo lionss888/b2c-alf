@@ -29,13 +29,12 @@ export const DemoAgentPanel: FC<DemoAgentPanelProps> = ({
   const firstId = compositionIds[0];
   const screenCopyText = getScreenAgentText(compositionIds);
   const screenContentText = getScreenContentText(contentLines);
-  const screenHeading = isSingle && firstId ? COMPOSITION_META[firstId].label : `На экране: ${screenTitle}`;
+  const screenHeading =
+    isSingle && firstId ? COMPOSITION_META[firstId].label : `На экране: ${screenTitle}`;
   const screenName = isSingle && firstId ? COMPOSITION_META[firstId].label : screenTitle;
   return (
     <aside className="studio-agent" aria-label="Данные для команды">
-      <p className="studio-agent-lead">
-        Скопируйте код для вёрстки или тексты экрана.
-      </p>
+      <p className="studio-agent-lead">Скопируйте код для вёрстки или тексты экрана.</p>
       <section className="studio-agent-card">
         <div className="studio-agent-head">
           <h2 className="studio-agent-title">
@@ -73,7 +72,11 @@ export const DemoAgentPanel: FC<DemoAgentPanelProps> = ({
             </Typography.Text>
           </h2>
         </div>
-        <div className="studio-agent-actions" role="group" aria-label={`Копирование: ${screenName}`}>
+        <div
+          className="studio-agent-actions"
+          role="group"
+          aria-label={`Копирование: ${screenName}`}
+        >
           <DemoCopyButton
             text={screenCopyText}
             caption="Скопировать код"

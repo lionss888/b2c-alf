@@ -1,5 +1,6 @@
 import type { ChangeEvent, FC } from 'react';
 import { BankCard } from '@alfalab/core-components/bank-card';
+import { useRepairCoreA11y } from '../a11y/use-repair-core-a11y';
 
 export type BankCardFieldProps = {
   value: string;
@@ -15,8 +16,16 @@ export const BankCardField: FC<BankCardFieldProps> = ({
   onChange,
   dataTestId = 'bank-card-field',
 }) => {
-  const handleChange = (_event: ChangeEvent<HTMLInputElement>, payload: { value: string }): void => {
+  const handleChange = (
+    _event: ChangeEvent<HTMLInputElement>,
+    payload: { value: string },
+  ): void => {
     onChange(payload.value);
   };
-  return <BankCard value={value} onChange={handleChange} dataTestId={dataTestId} />;
+  const hostRef = useRepairCoreA11y();
+  return (
+    <div ref={hostRef} style={{ display: 'contents' }}>
+      <BankCard value={value} onChange={handleChange} dataTestId={dataTestId} />
+    </div>
+  );
 };

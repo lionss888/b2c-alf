@@ -55,10 +55,17 @@ describe('sanitizeSvgMarkup', () => {
     expect(sanitized).toContain('<g>');
   });
 
-  it('builds a data uri only from sanitizable svg', () => {
-    expect(toSafeSvgDataUri('<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h2"/></svg>')).toContain(
-      'data:image/svg+xml',
+  it('keeps text nodes inside an allowed svg tree', () => {
+    const sanitized = sanitizeSvgMarkup(
+      '<svg xmlns="http://www.w3.org/2000/svg"><title>Карта</title></svg>',
     );
+    expect(sanitized).toContain('Карта');
+  });
+
+  it('builds a data uri only from sanitizable svg', () => {
+    expect(
+      toSafeSvgDataUri('<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h2"/></svg>'),
+    ).toContain('data:image/svg+xml');
     expect(toSafeSvgDataUri('<div>nope</div>')).toBe('');
   });
 

@@ -18,7 +18,7 @@ description: Правила канала B2C поверх Core Components. Ис�
 
 ## Порядок
 
-1. Проверить pin в `package.json`: `@alfalab/core-components@50.48.0`, themes `15.2.2`, vars `11.6.1`.
+1. Проверить pin в `package.json`: `@alfalab/core-components@50.48.0`, themes `15.2.2`, vars `11.6.1`, config `1.1.0`, stack-context `1.0.1`.
 2. Проверить, что на странице одна тема `click` и палитра `bluetint`.
 3. Для контрола взять API из skill/MCP Core или `node_modules`. Не выдумывать props.
 4. Отличие положить по маршруту канона.
@@ -37,4 +37,4 @@ description: Правила канала B2C поверх Core Components. Ис�
 
 Канон путей канала: `@alfalab/core-components-themes/click.css` и `@alfalab/core-components-vars/bundle/click.css`.
 
-После правки kit запускать именованный gate `npm run gate`. `npm test` сам по себе gate не заменяет.
+После правки kit запускать именованный gate `npm run gate`. `npm test` сам по себе gate не заменяет. Demo smoke и consumer fixture идут отдельными CI jobs.

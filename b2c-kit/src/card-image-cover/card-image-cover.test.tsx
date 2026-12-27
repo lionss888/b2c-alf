@@ -62,6 +62,9 @@ describe('CardImageCover', () => {
   });
 
   it('consumes Core CardImage instead of copying it', () => {
-    assertCoreImport('src/card-image-cover/card-image-cover.tsx', '@alfalab/core-components/card-image');
+    assertCoreImport(
+      'src/card-image-cover/card-image-cover.tsx',
+      '@alfalab/core-components/card-image',
+    );
   });
 });

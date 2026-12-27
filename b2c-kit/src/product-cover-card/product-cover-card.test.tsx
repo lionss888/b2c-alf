@@ -9,7 +9,11 @@ const COVER_SRC = buildCardCoverSrc();
 describe('ProductCoverCard', () => {
   it('renders the Core product cover wrapper', () => {
     const { container } = render(
-      <ProductCoverCard cardholderName="IVAN IVANOV" cardNumber={1234000000001234} imageSrc={COVER_SRC} />,
+      <ProductCoverCard
+        cardholderName="IVAN IVANOV"
+        cardNumber={1234000000001234}
+        imageSrc={COVER_SRC}
+      />,
     );
     expect(container.querySelector('[data-test-id="product-cover-card"]')).not.toBeNull();
   });

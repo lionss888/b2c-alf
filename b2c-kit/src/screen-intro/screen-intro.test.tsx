@@ -5,9 +5,7 @@ import { ScreenIntro } from './screen-intro';
 
 describe('ScreenIntro', () => {
   it('renders the default intro account and card cover', () => {
-    render(
-      <ScreenIntro title="Текущий счёт" subtitle="Основной" amountMinor={150000} />,
-    );
+    render(<ScreenIntro title="Текущий счёт" subtitle="Основной" amountMinor={150000} />);
     expect(screen.getByText('Текущий счёт')).toBeInTheDocument();
     expect(document.querySelector('[data-test-id="screen-intro-cover"]')).not.toBeNull();
   });
@@ -27,9 +25,7 @@ describe('ScreenIntro', () => {
   });
 
   it('consumes AccountCell and CardImageCover down to Core hosts', () => {
-    render(
-      <ScreenIntro title="Текущий счёт" subtitle="Основной" amountMinor={150000} />,
-    );
+    render(<ScreenIntro title="Текущий счёт" subtitle="Основной" amountMinor={150000} />);
     expect(document.querySelector('[data-test-id="screen-intro-account"]')).not.toBeNull();
     expect(document.querySelector('[data-test-id="screen-intro-cover"]')).not.toBeNull();
     expect(screen.getByText(/1[\s\u00a0]?500/)).toBeInTheDocument();

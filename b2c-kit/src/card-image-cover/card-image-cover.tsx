@@ -1,5 +1,6 @@
 import { useEffect, useState, type FC } from 'react';
 import { CardImage } from '@alfalab/core-components/card-image';
+import { useRepairCoreA11y } from '../a11y/use-repair-core-a11y';
 import styles from './card-image-cover.module.css';
 
 const CARD_IMAGE_READY_TIMEOUT_MS = 1200;
@@ -50,6 +51,7 @@ export const CardImageCover: FC<CardImageCoverProps> = ({
 }) => {
   const [hasImageError, setHasImageError] = useState(false);
   const [isImageReady, setIsImageReady] = useState(false);
+  const hostRef = useRepairCoreA11y();
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
       if (!isImageReady) {
@@ -61,20 +63,26 @@ export const CardImageCover: FC<CardImageCoverProps> = ({
     };
   }, [isImageReady]);
   if (hasImageError) {
-    return <CardImageFallback width={width} dataTestId={dataTestId} />;
+    return (
+      <div ref={hostRef} style={{ display: 'contents' }}>
+        <CardImageFallback width={width} dataTestId={dataTestId} />
+      </div>
+    );
   }
   return (
-    <CardImage
-      cardId={cardId}
-      width={width}
-      layers="BACKGROUND,LOGO,PAYMENT_SYSTEM"
-      dataTestId={dataTestId}
-      onLoad={() => {
-        setIsImageReady(true);
-      }}
-      onError={() => {
-        setHasImageError(true);
-      }}
-    />
+    <div ref={hostRef} style={{ display: 'contents' }}>
+      <CardImage
+        cardId={cardId}
+        width={width}
+        layers="BACKGROUND,LOGO,PAYMENT_SYSTEM"
+        dataTestId={dataTestId}
+        onLoad={() => {
+          setIsImageReady(true);
+        }}
+        onError={() => {
+          setHasImageError(true);
+        }}
+      />
+    </div>
   );
 };

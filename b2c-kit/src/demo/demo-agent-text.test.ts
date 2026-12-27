@@ -34,6 +34,8 @@ describe('demo agent text', () => {
     expect(getScreenAgentText(['cover', 'account', 'promo'])).toContain('AccountCell');
     expect(getScreenAgentText(['cover', 'account', 'promo'])).toContain('PromoBlock');
     expect(CHANNEL_AGENT_TEXT).toContain('@alfalab/core-components@50.48.0');
+    expect(CHANNEL_AGENT_TEXT).toContain('@alfalab/core-components-config@1.1.0');
+    expect(CHANNEL_AGENT_TEXT).toContain('@alfalab/core-components-stack-context@1.0.1');
     expect(CHANNEL_AGENT_TEXT).toContain('@local/b2c-kit/index.css');
     expect(CHANNEL_AGENT_TEXT).not.toContain('npm run gate');
     expect(CHANNEL_AGENT_TEXT).not.toContain('Маршрут отличия');

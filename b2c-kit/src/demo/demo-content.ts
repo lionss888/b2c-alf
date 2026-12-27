@@ -26,7 +26,8 @@ const promoLines = (promoOn: boolean): string[] => [
 /**
  * Joins visible screen lines into one clipboard payload.
  */
-export const getScreenContentText = (contentLines: readonly string[]): string => contentLines.join('\n');
+export const getScreenContentText = (contentLines: readonly string[]): string =>
+  contentLines.join('\n');
 
 /**
  * Visible studio phone texts for the selected composition.
@@ -86,7 +87,13 @@ export const getRetailContentLines = (
       ...(sheetOpen ? ['Перевод', 'Куда зачислить', ...ACCOUNT_OPTION_LINES] : []),
     ];
   }
-  return ['Главная', ...COVER_COMPACT_LINES, ...ACCOUNT_HOME_LINES, ...promoLines(promoOn), ...TAB_LINES];
+  return [
+    'Главная',
+    ...COVER_COMPACT_LINES,
+    ...ACCOUNT_HOME_LINES,
+    ...promoLines(promoOn),
+    ...TAB_LINES,
+  ];
 };
 
 /**
@@ -136,7 +143,14 @@ export const getSheetsContentLines = (
     'О kit',
   ];
   if (sheet === 'pay') {
-    return [...home, 'Платёж', 'Откуда и куда', 'Откуда списать', ...ACCOUNT_OPTION_LINES, BANK_FIELD_LABEL];
+    return [
+      ...home,
+      'Платёж',
+      'Откуда и куда',
+      'Откуда списать',
+      ...ACCOUNT_OPTION_LINES,
+      BANK_FIELD_LABEL,
+    ];
   }
   if (sheet === 'card') {
     return [...home, 'Карта', 'Рубашка продукта'];

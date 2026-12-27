@@ -46,6 +46,8 @@ export const CHANNEL_AGENT_TEXT = `Pin:
 - @alfalab/core-components@50.48.0
 - @alfalab/core-components-themes@15.2.2
 - @alfalab/core-components-vars@11.6.1
+- @alfalab/core-components-config@1.1.0
+- @alfalab/core-components-stack-context@1.0.1
 
 Тема страницы: click
 Палитра: bluetint
@@ -190,7 +192,7 @@ export const CHANNEL_AGENT_VIEW: ChannelAgentView = {
   title: 'Правила канала',
   purpose: 'Для вёрстки любого экрана: pin Core, тема click и импорты kit.',
   facts: [
-    'Pin: Core 50.48.0, themes 15.2.2, vars 11.6.1',
+    'Pin: Core 50.48.0, themes 15.2.2, vars 11.6.1, config 1.1.0, stack-context 1.0.1',
     'Тема страницы click, палитра bluetint',
     'Цвет, радиус и плотность — тема click',
     'Сценарий и оболочка — B2C kit',
@@ -255,7 +257,8 @@ const STUDIO_AGENT_VIEW: Record<StudioId, StudioAgentView> = {
 /**
  * Returns the human-readable studio card for the selected composition.
  */
-export const getStudioAgentView = (studioId: StudioId): StudioAgentView => STUDIO_AGENT_VIEW[studioId];
+export const getStudioAgentView = (studioId: StudioId): StudioAgentView =>
+  STUDIO_AGENT_VIEW[studioId];
 
 const TABBAR_AGENT_TEXT = `import { ChannelTabBar } from '@local/b2c-kit';
 

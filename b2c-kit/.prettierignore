@@ -1,0 +1,9 @@
+dist
+dist-demo
+coverage
+node_modules
+package-lock.json
+playwright-report
+test-results
+consumer-smoke/node_modules
+consumer-smoke/dist

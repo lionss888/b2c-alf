@@ -113,7 +113,8 @@ export const installTestViewport = (): void => {
   Object.defineProperty(window, 'matchMedia', {
     configurable: true,
     writable: true,
-    value: (query: string): MediaQueryList => createMediaQueryList(query) as unknown as MediaQueryList,
+    value: (query: string): MediaQueryList =>
+      createMediaQueryList(query) as unknown as MediaQueryList,
   });
 };
 

@@ -89,7 +89,12 @@ export const VariantSheets: FC<VariantScreenProps> = ({ onScreenChange }) => {
           </div>
         </div>
       </DemoPhone>
-      <DemoSheet open={sheet === 'pay'} title="Платёж" subtitle="Откуда и куда" onClose={closeSheet}>
+      <DemoSheet
+        open={sheet === 'pay'}
+        title="Платёж"
+        subtitle="Откуда и куда"
+        onClose={closeSheet}
+      >
         <div className="stack">
           <AccountSelectField
             label="Откуда списать"
@@ -100,7 +105,12 @@ export const VariantSheets: FC<VariantScreenProps> = ({ onScreenChange }) => {
           <BankCardField value={cardValue} onChange={setCardValue} />
         </div>
       </DemoSheet>
-      <DemoSheet open={sheet === 'card'} title="Карта" subtitle="Рубашка продукта" onClose={closeSheet}>
+      <DemoSheet
+        open={sheet === 'card'}
+        title="Карта"
+        subtitle="Рубашка продукта"
+        onClose={closeSheet}
+      >
         <div className="stack-center">
           <CardImageCover width={240} />
         </div>

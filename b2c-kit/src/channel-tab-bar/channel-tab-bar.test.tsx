@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -32,5 +34,13 @@ describe('ChannelTabBar', () => {
 
   it('consumes Core TabBar instead of copying it', () => {
     assertCoreImport('src/channel-tab-bar/channel-tab-bar.tsx', '@alfalab/core-components/tab-bar');
+  });
+
+  it('keeps the selected tab label on a primary text token', () => {
+    const css = readFileSync(
+      resolve(process.cwd(), 'src/channel-tab-bar/channel-tab-bar.module.css'),
+      'utf8',
+    );
+    expect(css).toContain('--color-light-text-primary');
   });
 });

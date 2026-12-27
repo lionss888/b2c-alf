@@ -51,5 +51,30 @@ describe('DemoSheet', () => {
     );
     expect(screen.getByText('Содержимое шторки')).toBeInTheDocument();
     expect(screen.getByText('Перевод')).toBeInTheDocument();
+    expect(document.querySelector('[role="dialog"]')?.getAttribute('aria-label')).toBe('Перевод');
+  });
+
+  it('keeps an already named dialog label', () => {
+    const labelledDialog = document.createElement('div');
+    labelledDialog.setAttribute('role', 'dialog');
+    labelledDialog.setAttribute('aria-label', 'Уже назван');
+    const labelledByDialog = document.createElement('div');
+    labelledByDialog.setAttribute('role', 'dialog');
+    labelledByDialog.setAttribute('aria-labelledby', 'sheet-title');
+    const titledDialog = document.createElement('div');
+    titledDialog.setAttribute('role', 'dialog');
+    titledDialog.setAttribute('title', 'Заголовок');
+    document.body.append(labelledDialog, labelledByDialog, titledDialog);
+    render(
+      <DemoSheet open={true} title="Перевод" onClose={vi.fn()}>
+        <p>Содержимое шторки</p>
+      </DemoSheet>,
+    );
+    expect(labelledDialog.getAttribute('aria-label')).toBe('Уже назван');
+    expect(labelledByDialog.getAttribute('aria-label')).toBeNull();
+    expect(titledDialog.getAttribute('aria-label')).toBeNull();
+    labelledDialog.remove();
+    labelledByDialog.remove();
+    titledDialog.remove();
   });
 });

@@ -8,3 +8,6 @@ test-results
 playwright-report
 blob-report
 playwright/.cache
+dist-demo
+consumer-smoke/node_modules
+consumer-smoke/dist

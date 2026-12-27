@@ -27,17 +27,20 @@ export const TOKEN_HARDCODE_ALLOWLIST: readonly TokenHardcodeAllowlistEntry[] = 
   {
     file: 'channel-theme/b2c-card-colors.ts',
     snippet: '#1b1f3b',
-    reason: 'ProductCover img cannot read page CSS variables, so the card face hex is resolved here.',
+    reason:
+      'ProductCover img cannot read page CSS variables, so the card face hex is resolved here.',
   },
   {
     file: 'channel-theme/b2c-card-colors.ts',
     snippet: '#d4b46a',
-    reason: 'ProductCover img cannot read page CSS variables, so the card chip hex is resolved here.',
+    reason:
+      'ProductCover img cannot read page CSS variables, so the card chip hex is resolved here.',
   },
   {
     file: 'channel-theme/b2c-card-colors.ts',
     snippet: '#ff6b4a',
-    reason: 'ProductCover img cannot read page CSS variables, so the secondary mark hex is resolved here.',
+    reason:
+      'ProductCover img cannot read page CSS variables, so the secondary mark hex is resolved here.',
   },
   {
     file: 'channel-theme/b2c-card-colors.ts',

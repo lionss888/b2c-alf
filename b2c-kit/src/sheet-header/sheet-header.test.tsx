@@ -13,9 +13,7 @@ describe('SheetHeader', () => {
   it('calls onBack and onClose from the private header controls', async () => {
     const handleBack = vi.fn();
     const handleClose = vi.fn();
-    render(
-      <SheetHeader title="Перевод" onBack={handleBack} onClose={handleClose} />,
-    );
+    render(<SheetHeader title="Перевод" onBack={handleBack} onClose={handleClose} />);
     await userEvent.click(screen.getByRole('button', { name: 'назад' }));
     await userEvent.click(screen.getByRole('button', { name: 'закрыть' }));
     expect(handleBack).toHaveBeenCalledTimes(1);

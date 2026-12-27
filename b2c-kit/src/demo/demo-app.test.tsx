@@ -61,8 +61,12 @@ describe('DemoApp', () => {
     expect(screen.getByText('Скопируйте код для вёрстки или тексты экрана.')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Обложка продукта' })).toBeInTheDocument();
     const channelCode = screen.getByRole('button', { name: 'Скопировать код: Правила канала' });
-    const channelContent = screen.getByRole('button', { name: 'Скопировать тексты: Правила канала' });
-    const compositionCode = screen.getByRole('button', { name: 'Скопировать код: Обложка продукта' });
+    const channelContent = screen.getByRole('button', {
+      name: 'Скопировать тексты: Правила канала',
+    });
+    const compositionCode = screen.getByRole('button', {
+      name: 'Скопировать код: Обложка продукта',
+    });
     expect(channelCode).toHaveTextContent('Скопировать код');
     expect(channelContent).toHaveTextContent('Скопировать тексты');
     expect(compositionCode.querySelector('svg')).not.toBeNull();
@@ -77,13 +81,17 @@ describe('DemoApp', () => {
     expect(writeText.mock.calls[1]?.[0]).toContain('bluetint');
     await userEvent.click(screen.getByRole('button', { name: 'Карточка счёта AccountCell' }));
     expect(screen.getByRole('heading', { name: 'Карточка счёта' })).toBeInTheDocument();
-    expect(screen.getByText('Этот блок сейчас в телефоне. Для вёрстки: вызов AccountCell.')).toBeInTheDocument();
+    expect(
+      screen.getByText('Этот блок сейчас в телефоне. Для вёрстки: вызов AccountCell.'),
+    ).toBeInTheDocument();
     const accountCode = screen.getByRole('button', { name: 'Скопировать код: Карточка счёта' });
     await userEvent.click(accountCode);
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining('amountMinor={150000}'));
     expect(writeText.mock.calls[2]?.[0]).not.toContain('Слой:');
     expect(writeText.mock.calls[2]?.[0]).not.toContain('Не копировать');
-    await userEvent.click(screen.getByRole('button', { name: 'Скопировать тексты: Карточка счёта' }));
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Скопировать тексты: Карточка счёта' }),
+    );
     expect(writeText.mock.calls[3]?.[0]).toContain('Текущий счёт');
     expect(writeText.mock.calls[3]?.[0]).toContain('Основной');
     expect(writeText.mock.calls[3]?.[0]).toContain('1 500 ₽');

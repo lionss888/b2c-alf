@@ -19,6 +19,9 @@ describe('BankCardField', () => {
   });
 
   it('consumes Core BankCard instead of copying it', () => {
-    assertCoreImport('src/bank-card-field/bank-card-field.tsx', '@alfalab/core-components/bank-card');
+    assertCoreImport(
+      'src/bank-card-field/bank-card-field.tsx',
+      '@alfalab/core-components/bank-card',
+    );
   });
 });

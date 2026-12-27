@@ -18,9 +18,12 @@ const CORE_PIN_PACKAGES = {
   '@alfalab/core-components-stack-context': CORE_STACK_CONTEXT_PIN,
 } as const;
 const FLOATING_PIN = /[\^~]|latest/;
+const GATE_SCRIPT =
+  'npm run format:check && npm run lint && npm run lint:css && npm run typecheck && npm run test:coverage && npm run test:a11y && npm run build && npm run dist:check';
 
 type PackageJson = {
   scripts: Record<string, string>;
+  engines?: { node?: string };
   dependencies?: Record<string, string>;
   peerDependencies: Record<string, string>;
   devDependencies: Record<string, string>;
@@ -34,15 +37,20 @@ const readKitFile = (relativePath: string): string =>
   readFileSync(resolve(kitRoot, relativePath), 'utf8');
 
 describe('kit quality gate', () => {
-  it('names the gate as typecheck, coverage unit, package build, then demo smoke', () => {
+  it('names the gate as format, lint, types, coverage, a11y, build, then dist check', () => {
     const packageJson = readPackageJson();
+    expect(packageJson.scripts['format:check']).toBe('prettier --check .');
+    expect(packageJson.scripts.lint).toBe('eslint .');
+    expect(packageJson.scripts['lint:css']).toBe('stylelint "src/**/*.css"');
     expect(packageJson.scripts.typecheck).toBe('tsc -p tsconfig.json --noEmit');
     expect(packageJson.scripts['test:coverage']).toBe('vitest run --coverage');
+    expect(packageJson.scripts['test:a11y']).toBe('vitest run src/test/compositions.a11y.test.tsx');
     expect(packageJson.scripts.build).toBe('tsc -p tsconfig.build.json && vite build');
+    expect(packageJson.scripts['dist:check']).toBe('node ./scripts/check-dist.mjs');
     expect(packageJson.scripts['test:demo']).toBe('playwright test');
-    expect(packageJson.scripts.gate).toBe(
-      'npm run typecheck && npm run test:coverage && npm run build && npm run test:demo',
-    );
+    expect(packageJson.scripts['test:consumer']).toBe('node ./scripts/run-consumer-smoke.mjs');
+    expect(packageJson.scripts.gate).toBe(GATE_SCRIPT);
+    expect(packageJson.engines?.node).toBe('>=26 <27');
   });
 
   it('keeps exact Core pins in peerDependencies and a lockfile for the gate', () => {

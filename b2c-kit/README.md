@@ -1,6 +1,6 @@
 # B2C kit
 
-Модуль Core (npm-пакет). 
+Модуль Core (npm-пакет).
 
 Что нужно разработчику, чтобы «быстро начать»
 
@@ -20,13 +20,13 @@
 - ﻿﻿Node на машине может отсутствовать, быть старым или запрещённым политикой.
 - ﻿﻿Версии Node и прт разъезжаются, lockfile один, а дерево пакетов другое.
 - ﻿﻿Первый прт install тянет Соге из прт: @alfalab/core-  
-components@50.48.0, themes 15.2.2, vars 11.6.1. Без сети или  
-без доступа к registry работа не стартует.
+  components@50.48.0, themes 15.2.2, vars 11.6.1. Без сети или  
+  без доступа к registry работа не стартует.
 - ﻿﻿Ha Windows, macOS и Linux пути, права и нативные модули  
-Vite/Vitest ведут себя по-разному.
+  Vite/Vitest ведут себя по-разному.
 
 ```sh
-Контейнер Docker нужен как раз для этого: зафиксировать Node, npm, зависимости и команды. 
+Контейнер Docker нужен как раз для этого: зафиксировать Node, npm, зависимости и команды.
 ```
 
 ## Установка докера если у вас нет.
@@ -99,14 +99,18 @@ npm run gate
 
 Gate идёт по порядку и останавливается на первом красном шаге:
 
-1. `npm run typecheck` — типы исходников, тестов и demo.
-2. `npm run test:coverage` — unit и покрытие 100% по statements, branches, functions, lines.
-3. `npm run build` — типы пакета и `dist`.
-4. `npm run test:demo` — smoke demo в Chromium и WebKit.
+1. `npm run format:check` — Prettier.
+2. `npm run lint` — ESLint, хуки React и jsx-a11y.
+3. `npm run lint:css` — Stylelint, цвет/gap/radius/shadow через токены Core или `--b2c-*`.
+4. `npm run typecheck` — типы исходников, тестов и demo.
+5. `npm run test:coverage` — unit и покрытие 100% по statements, branches, functions, lines.
+6. `npm run test:a11y` — axe на композициях kit, без serious/critical.
+7. `npm run build` — типы пакета и `dist`.
+8. `npm run dist:check` — `index.js`, `index.d.ts`, `index.css` и публичные экспорты.
 
 В unit уже входят контракты канала: точный pin, запрет `CDNIcon`, запрет копирования исходников Core, allowlist хардкода стилей, композиции потребляют Core, airbar остаётся открытым вопросом.
 
-`npm test` — быстрый прогон unit без покрытия. Приёмка правки kit — зелёный `npm run gate`. `npm run test:demo` проверяет поведение demo в браузере. Человек по-прежнему смотрит тему `click`, палитру `bluetint` и макет на `http://localhost:5173`.
+`npm test` — быстрый прогон unit без покрытия. Приёмка правки kit — зелёный `npm run gate`. `npm run test:demo` проверяет demo в Chromium и WebKit на preview-сборке. `npm run test:consumer` собирает фикстуру подключения. CI на PR гоняет jobs `gate`, `e2e`, `consumer`, `security`. Человек по-прежнему смотрит тему `click`, палитру `bluetint` и макет на `http://localhost:5173`.
 
 Человек после gate смотрит маршрут отличия, макет и открытые вопросы. Gate не закрывает 13 пробелов темы `click` и не объявляет airbar готовым.
 
@@ -136,7 +140,7 @@ Gate идёт по порядку и останавливается на пер�
 
 ## Открытые вопросы
 
-1. Airbar не реализован. 
-2. Пакета `airbar` нет. 
+1. Airbar не реализован.
+2. Пакета `airbar` нет.
 3. `tab-bar-island` не доказан как airbar и в этот пакет не входит.
 4. Нет десктоп приложения (в работе)

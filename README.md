@@ -80,7 +80,7 @@ Demo: `http://localhost:5173`. На странице тема `click` и пал�
 - Репозиторий: `b2c-alf`
 - Слой: B2C рядом с Core, не вместо Core
 - Пакет kit: `@local/b2c-kit@0.1.0`, локальный, в npm банка не опубликован
-- Pin: `@alfalab/core-components@50.48.0`, themes `15.2.2`, vars `11.6.1`
+- Pin: `@alfalab/core-components@50.48.0`, themes `15.2.2`, vars `11.6.1`, config `1.1.0`, stack-context `1.0.1`
 - Тема страницы: `click`
 - Палитра: `bluetint`
 - CSS pin: `@alfalab/core-components-vars/bundle/click.css`, `@alfalab/core-components-themes/click.css`
@@ -129,7 +129,7 @@ Skill Core внутрь skill канала не копировать.
 npm run gate
 ```
 
-Порядок: `typecheck` → `test:coverage` (100%) → `build` → `test:demo`. `npm test` сам по себе gate не заменяет. После smoke человек сверяет demo с макетом.
+Порядок: `format:check` → `lint` → `lint:css` → `typecheck` → `test:coverage` (100%) → `test:a11y` → `build` → `dist:check`. `npm test` сам по себе gate не заменяет. Demo smoke и consumer fixture идут отдельными CI jobs. После gate человек сверяет demo с макетом.
 
 ### Стоп
 

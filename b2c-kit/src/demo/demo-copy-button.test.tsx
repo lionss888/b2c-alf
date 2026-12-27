@@ -51,7 +51,9 @@ describe('DemoCopyButton', () => {
     });
     render(<DemoCopyButton text="ProductCoverCard" label="Скопировать ProductCoverCard" />);
     await userEvent.click(screen.getByRole('button', { name: 'Скопировать ProductCoverCard' }));
-    expect(screen.getByRole('button', { name: 'Скопировать ProductCoverCard' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Скопировать ProductCoverCard' }),
+    ).toBeInTheDocument();
   });
 
   it('resets the copied state after the confirmation timeout', async () => {
