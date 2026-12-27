@@ -8,6 +8,7 @@ test-results
 playwright-report
 blob-report
 playwright/.cache
+.b2c-kit-lock-hash
 dist-demo
 consumer-smoke/node_modules
 consumer-smoke/dist

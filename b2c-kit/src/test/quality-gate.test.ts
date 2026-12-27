@@ -46,6 +46,8 @@ describe('kit quality gate', () => {
     expect(packageJson.scripts['test:coverage']).toBe('vitest run --coverage');
     expect(packageJson.scripts['test:a11y']).toBe('vitest run src/test/compositions.a11y.test.tsx');
     expect(packageJson.scripts.build).toBe('tsc -p tsconfig.build.json && vite build');
+    expect(packageJson.scripts['build:demo']).toBe('vite build --config vite.demo.config.ts');
+    expect(packageJson.scripts['prepare:demo-pages']).toBe('node ./scripts/prepare-demo-pages.mjs');
     expect(packageJson.scripts['dist:check']).toBe('node ./scripts/check-dist.mjs');
     expect(packageJson.scripts['test:demo']).toBe('playwright test');
     expect(packageJson.scripts['test:consumer']).toBe('node ./scripts/run-consumer-smoke.mjs');
@@ -84,5 +86,11 @@ describe('kit quality gate', () => {
     expect(viteConfig).toContain('emptyOutDir: false');
     expect(viteConfig).toContain("name: 'clean-kit-dist'");
     expect(viteConfig).toContain("apply: 'build'");
+  });
+
+  it('publishes the demo with a portable GitHub Pages base path', () => {
+    const demoViteConfig = readKitFile('vite.demo.config.ts');
+    expect(demoViteConfig).toContain('GITHUB_PAGES_BASE_PATH');
+    expect(existsSync(resolve(kitRoot, 'scripts/prepare-demo-pages.mjs'))).toBe(true);
   });
 });

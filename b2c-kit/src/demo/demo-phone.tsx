@@ -2,6 +2,7 @@ import type { FC, ReactNode } from 'react';
 import { ChannelTabBar } from '../channel-tab-bar/channel-tab-bar';
 import type { ChannelTabItem } from '../channel-tab-bar/channel-tab-bar';
 import { ScreenHeader } from '../screen-header/screen-header';
+import { DemoStatusBar } from './demo-status-bar';
 
 export type DemoPhoneProps = {
   title: string;
@@ -14,7 +15,7 @@ export type DemoPhoneProps = {
 };
 
 /**
- * Phone shell: screen header, scroll body, optional channel tab bar.
+ * Phone shell: device status bar, screen header, scroll body, optional tab bar, home indicator.
  */
 export const DemoPhone: FC<DemoPhoneProps> = ({
   title,
@@ -26,6 +27,7 @@ export const DemoPhone: FC<DemoPhoneProps> = ({
   children,
 }) => (
   <div className="phone">
+    <DemoStatusBar />
     <ScreenHeader title={title} subtitle={subtitle} onBack={onBack} />
     <div className="phone-body">{children}</div>
     {tabItems && tabId && onTabChange ? (
@@ -33,5 +35,6 @@ export const DemoPhone: FC<DemoPhoneProps> = ({
         <ChannelTabBar items={tabItems} selectedId={tabId} onChange={onTabChange} />
       </div>
     ) : null}
+    <div className="phone-home" data-test-id="phone-home" aria-hidden="true" />
   </div>
 );

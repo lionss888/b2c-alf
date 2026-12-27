@@ -103,6 +103,11 @@ export const TOKEN_HARDCODE_ALLOWLIST: readonly TokenHardcodeAllowlistEntry[] = 
     reason: 'Demo studio breakpoint.',
   },
   {
+    file: 'demo/demo-gallery-mode.ts',
+    snippet: '840px',
+    reason: 'Phone gallery query matches the demo studio breakpoint.',
+  },
+  {
     file: 'demo/demo.css',
     snippet: '12px',
     reason: 'Demo agent example type size: kit has no typography token.',

@@ -1,0 +1,3 @@
+include:
+  - path: b2c-kit/compose.yaml
+    project_directory: b2c-kit

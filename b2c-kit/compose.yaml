@@ -1,14 +1,49 @@
+x-kit-runtime: &kit-runtime
+  image: b2c-kit:local
+  pull_policy: build
+  build: .
+  shm_size: 1gb
+  volumes:
+    - .:/b2c-kit
+    - kit_node_modules:/b2c-kit/node_modules
+    - kit_npm_cache:/root/.npm
+  environment:
+    CHOKIDAR_USEPOLLING: 'true'
+    PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+
 services:
   kit:
-    build: .
+    <<: *kit-runtime
     ports:
       - '5173:5173'
-    volumes:
-      - .:/b2c-kit
-      - kit_node_modules:/b2c-kit/node_modules
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:5173').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 180s
+    command: ['npm', 'run', 'dev', '--', '--host', '0.0.0.0', '--port', '5173']
+
+  gate:
+    <<: *kit-runtime
+    profiles: ['tools']
     environment:
       CHOKIDAR_USEPOLLING: 'true'
-    command: ['npm', 'run', 'dev', '--', '--host', '0.0.0.0', '--port', '5173']
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      CI: 'true'
+    command: ['npm', 'run', 'gate']
+
+  build:
+    <<: *kit-runtime
+    profiles: ['tools']
+    command: ['npm', 'run', 'build']
 
 volumes:
   kit_node_modules:
+  kit_npm_cache:

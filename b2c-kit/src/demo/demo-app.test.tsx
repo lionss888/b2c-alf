@@ -1,14 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { PHONE_VIEWPORT, setTestViewport } from '../test/viewport';
+import { DESKTOP_VIEWPORT, PHONE_VIEWPORT, setTestViewport } from '../test/viewport';
 import { DemoApp } from './demo-app';
 
 describe('DemoApp', () => {
   beforeEach(() => {
-    setTestViewport(PHONE_VIEWPORT);
+    setTestViewport(DESKTOP_VIEWPORT);
     window.history.replaceState(null, '', '/');
   });
 
@@ -173,5 +173,64 @@ describe('DemoApp', () => {
     expect(css).toContain('.phone {\n  flex: 1 1 auto;\n  width: 100%;\n  height: 100%;');
     expect(css).not.toContain('max-width: 420px');
     expect(css).not.toContain('width: min(420px, 100%)');
+  });
+
+  it('keeps copy data off the phone canvas and serves it as a separate pane', async () => {
+    setTestViewport(PHONE_VIEWPORT);
+    window.history.replaceState(null, '', '/?variant=retail');
+    render(<DemoApp />);
+    expect(screen.getByRole('tab', { name: 'Экран' })).toHaveAttribute('aria-selected', 'true');
+    expect(
+      screen.getByText('Сначала экран. Код и тексты для копирования открываются отдельно.'),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Подключить' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Правила канала' })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Скопировать код: Правила канала' }),
+    ).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('tab', { name: 'Копирование' }));
+    expect(screen.getByRole('tab', { name: 'Копирование' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(screen.queryByRole('button', { name: 'Подключить' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Правила канала' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'На экране: Главная' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Обложка продукта' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Нижняя навигация' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Правила канала' })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Скопировать код: Главная' }),
+    ).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'На экране: Главная' }));
+    expect(screen.getByRole('heading', { name: 'На экране: Главная' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Скопировать код: Главная' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Правила канала' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Обложка продукта' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'К списку' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Обложка продукта' }));
+    expect(screen.getByRole('heading', { name: 'Обложка продукта' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Скопировать код: Обложка продукта' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'На экране: Главная' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('tab', { name: 'Экран' }));
+    expect(screen.getByRole('button', { name: 'Подключить' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Правила канала' })).not.toBeInTheDocument();
+  });
+
+  it('returns to the desktop split when the viewport leaves the phone width', async () => {
+    setTestViewport(PHONE_VIEWPORT);
+    render(<DemoApp />);
+    expect(screen.getByRole('tab', { name: 'Копирование' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Правила канала' })).not.toBeInTheDocument();
+    act(() => {
+      setTestViewport(DESKTOP_VIEWPORT);
+    });
+    await waitFor(() => {
+      expect(screen.queryByRole('tab', { name: 'Копирование' })).not.toBeInTheDocument();
+    });
+    expect(screen.getByRole('heading', { name: 'Правила канала' })).toBeInTheDocument();
+    expect(screen.getByText('Композиции')).toBeInTheDocument();
   });
 });

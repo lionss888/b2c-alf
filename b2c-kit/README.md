@@ -7,7 +7,7 @@
 Минимальный рабочий день разработчика kit сейчас такой:
 
 ```sh
-1. ﻿﻿﻿Поставить Node.js LTS и прm.
+1. ﻿﻿﻿Поставить Node.js 26 и прm.
 2. ﻿﻿﻿Зайти в b2c-kit.
 3. ﻿﻿﻿npm install.
 4. ﻿﻿﻿pm run gate или хотя бы npm test.
@@ -72,6 +72,8 @@ winget install Docker.DockerDesktop
 
 ## Запуск
 
+Опубликованное demo: https://lionss888.github.io/b2c-alf/
+
 ```sh
 npm install
 npm test
@@ -79,15 +81,17 @@ npm run build
 npm run dev
 ```
 
-Demo: `http://localhost:5173`. Подключаются только `click` и палитра `bluetint`.
+Локальное demo: `http://localhost:5173`. Подключаются только `click` и палитра `bluetint`.
 
-Если Node.js ставить не нужно, тот же demo поднимается через Docker. Нужны Docker и Compose.
+Если Node.js ставить не нужно, тот же demo поднимается через Docker. Нужны Docker и Compose. Образ фиксирует Node.js 26.
+
+Из папки `b2c-kit` или из корня поставки:
 
 ```sh
-docker compose up --build
+docker compose up --build --wait
 ```
 
-Demo то же: `http://localhost:5173`. Остановка: `docker compose down`. Приёмка в контейнере: `docker compose run --rm kit npm run gate`.
+Demo то же: `http://localhost:5173`. Остановка: `docker compose down`. Приёмка в контейнере: `docker compose run --rm gate`. Сборка пакета: `docker compose run --rm build`.
 
 ## Контроль качества
 

@@ -10,7 +10,7 @@
 
 Собран прототип B2C kit на pin `@alfalab/core-components@50.48.0`, теме `click` и палитре `bluetint`. В kit есть пресеты шапки экрана и шторки, потребление tab-bar, account-select, product-cover, card-image, bank-card, карточка счёта и промо-блок. Контролы Core не копируются.
 
-Рядом зафиксированы правила канала для людей и skill для агентов. Storybook Core остаётся каталогом контролов: https://core-ds.github.io/core-components/master/
+Рядом зафиксированы правила канала для людей и skill для агентов. Storybook Core остаётся каталогом контролов: https://core-ds.github.io/core-components/master/ Demo kit публикуется тем же способом, GitHub Pages: https://lionss888.github.io/b2c-alf/
 
 Отдельно найдена дыра в `CDNIcon`: контрол скачивает SVG и вставляет разметку в страницу. В kit стоит санитайзер `sanitizeSvgMarkup`. Починка самого контрола — код CDNIcon: санитайз SVG, проверка HTTP-статуса, без вставки сырой разметки. Пока опубликованный pin `50.48.0` этой правки не содержит, `CDNIcon` на экран канала не ставится.
 
@@ -42,7 +42,9 @@ Kit закрывает сценарии розницы поверх Core. Есл
 
 1. Прочитать этот файл: что сделано и карта репозитория.
 2. Открыть [`правила-канала-b2c.md`](правила-канала-b2c.md) и понять маршрут: тема, kit или заявка в Core.
-3. Запустить demo kit:
+3. Открыть demo kit. Опубликованная витрина, как Storybook Core на GitHub Pages: https://lionss888.github.io/b2c-alf/
+
+Локально то же demo поднимается так:
 
 ```sh
 cd b2c-kit
@@ -50,13 +52,13 @@ npm install
 npm run dev
 ```
 
-Либо через Docker из той же папки:
+Либо через Docker из корня поставки или из папки `b2c-kit`:
 
 ```sh
-docker compose up --build
+docker compose up --build --wait
 ```
 
-Demo: `http://localhost:5173`. На странице тема `click` и палитра `bluetint`.
+Локальное demo: `http://localhost:5173`. На странице тема `click` и палитра `bluetint`. Приёмка в контейнере: `docker compose run --rm gate`. Сборка пакета: `docker compose run --rm build`. Если репозиторий лежит в другом GitHub owner, Pages публикует demo по адресу `https://<owner>.github.io/<repo>/`.
 
 4. Если нужно подключить kit в своё приложение — [`мастер-подключения.md`](мастер-подключения.md).
 5. Если нужно посмотреть код CDNIcon — [`код-CDNIcon/README.md`](код-CDNIcon/README.md).

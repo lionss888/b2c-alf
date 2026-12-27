@@ -28,6 +28,7 @@
     "dev": "vite",
     "build": "tsc -p tsconfig.build.json && vite build",
     "build:demo": "vite build --config vite.demo.config.ts",
+    "prepare:demo-pages": "node ./scripts/prepare-demo-pages.mjs",
     "preview": "vite preview",
     "preview:demo": "vite preview --config vite.demo.config.ts --host 127.0.0.1 --port 4173",
     "test": "vitest run",

@@ -14,6 +14,8 @@ describe('DemoPhone', () => {
     expect(screen.getByText('Карта')).toBeInTheDocument();
     expect(screen.getByText('Тело')).toBeInTheDocument();
     expect(screen.queryByText('Главная')).not.toBeInTheDocument();
+    expect(document.querySelector('[data-test-id="phone-status"]')).not.toBeNull();
+    expect(document.querySelector('[data-test-id="phone-home"]')).not.toBeNull();
   });
 
   it('renders the channel tab bar when tab props are complete', async () => {

@@ -64,7 +64,8 @@ body {
   margin: 0;
 }
 
-.gallery-switch {
+.gallery-switch,
+.gallery-mode {
   display: flex;
   flex-wrap: wrap;
   gap: var(--gap-8);
@@ -149,6 +150,44 @@ body {
   box-shadow: var(--shadow-m);
 }
 
+.phone-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 var(--gap-16);
+  color: var(--color-light-text-primary);
+}
+
+.phone-status-time {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.phone-status-tray {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-8);
+}
+
+.phone-status-icon {
+  display: block;
+  width: var(--gap-20);
+  height: var(--gap-20);
+}
+
+.phone-home {
+  flex: 0 0 auto;
+  width: var(--gap-128);
+  height: var(--gap-4);
+  margin: var(--gap-8) auto var(--gap-12);
+  border-radius: var(--border-radius-8);
+  background: var(--color-light-text-primary);
+}
+
 .phone-body {
   flex: 1;
   min-width: 0;
@@ -231,9 +270,23 @@ body {
   flex-direction: column;
   gap: var(--gap-2);
   width: 100%;
+  min-height: 44px;
   padding: var(--gap-12);
   border-radius: var(--border-radius-12);
   font: inherit;
+}
+
+.studio-copy-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-8);
+  padding: var(--gap-8);
+  border-radius: var(--border-radius-16);
+  background: var(--color-light-base-bg-primary);
+}
+
+.studio-copy-back {
+  align-self: flex-start;
 }
 
 .studio-item.is-active .studio-item-hint {
@@ -260,6 +313,7 @@ body {
   min-width: 0;
   min-height: 0;
   height: 100%;
+  overflow: auto;
 }
 
 .studio-agent-lead,
@@ -338,9 +392,13 @@ body {
 }
 
 .studio-agent-card:last-child {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-height: 0;
-  overflow: auto;
+  overflow: visible;
+}
+
+.studio-agent-card .studio-agent-block {
+  padding-bottom: var(--gap-8);
 }
 
 .studio-agent-head {
@@ -430,7 +488,41 @@ body {
 }
 
 @media (width <= 840px) {
-  .studio {
+  .gallery.is-mobile .gallery-bar {
+    position: sticky;
+    top: 0;
+  }
+
+  .gallery-switch,
+  .gallery-mode {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: var(--gap-4);
+  }
+
+  .gallery-tab {
+    flex: 0 0 auto;
+  }
+
+  .gallery.is-mobile .gallery-layout,
+  .gallery.is-mobile .gallery-layout.is-studio {
     grid-template-columns: 1fr;
+  }
+
+  .gallery.is-mobile.is-copy .gallery-screen {
+    display: none;
+  }
+
+  .gallery.is-mobile.is-screen .studio-agent {
+    display: none;
+  }
+
+  .studio {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gallery.is-mobile .studio-stage {
+    order: -1;
   }
 }
