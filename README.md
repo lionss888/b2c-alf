@@ -123,7 +123,7 @@ Skill Core внутрь skill канала не копировать.
 
 ### Приёмка kit
 
-Именованный gate из папки `b2c-kit`:
+Запустить gate из папки `b2c-kit`:
 
 ```sh
 npm run gate
