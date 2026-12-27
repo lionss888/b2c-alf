@@ -7,6 +7,7 @@ import { BankCardField } from '../bank-card-field/bank-card-field';
 import { CardImageCover } from '../card-image-cover/card-image-cover';
 import { ProductCoverCard } from '../product-cover-card/product-cover-card';
 import { PromoBlock } from '../promo-block/promo-block';
+import { getSheetsContentLines } from './demo-content';
 import { ACCOUNT_OPTIONS, COVER_SRC } from './demo-fixtures';
 import { DemoPhone } from './demo-phone';
 import { useReportScreen, type VariantScreenProps } from './demo-screen';
@@ -25,19 +26,39 @@ export const VariantSheets: FC<VariantScreenProps> = ({ onScreenChange }) => {
   const closeSheet = (): void => setSheet(null);
   const screen = useMemo(() => {
     if (sheet === 'pay') {
-      return { title: 'Платёж', compositionIds: ['sheet', 'select', 'bank'] as const };
+      return {
+        title: 'Платёж',
+        compositionIds: ['sheet', 'select', 'bank'] as const,
+        contentLines: getSheetsContentLines(sheet, promoOn),
+      };
     }
     if (sheet === 'card') {
-      return { title: 'Карта', compositionIds: ['sheet', 'image'] as const };
+      return {
+        title: 'Карта',
+        compositionIds: ['sheet', 'image'] as const,
+        contentLines: getSheetsContentLines(sheet, promoOn),
+      };
     }
     if (sheet === 'promo') {
-      return { title: 'Кэшбэк', compositionIds: ['sheet', 'promo'] as const };
+      return {
+        title: 'Кэшбэк',
+        compositionIds: ['sheet', 'promo'] as const,
+        contentLines: getSheetsContentLines(sheet, promoOn),
+      };
     }
     if (sheet === 'about') {
-      return { title: 'Открытый вопрос', compositionIds: ['sheet'] as const };
+      return {
+        title: 'Открытый вопрос',
+        compositionIds: ['sheet'] as const,
+        contentLines: getSheetsContentLines(sheet, promoOn),
+      };
     }
-    return { title: 'Главная', compositionIds: ['cover', 'account'] as const };
-  }, [sheet]);
+    return {
+      title: 'Главная',
+      compositionIds: ['cover', 'account'] as const,
+      contentLines: getSheetsContentLines(sheet, promoOn),
+    };
+  }, [promoOn, sheet]);
   useReportScreen(screen, onScreenChange);
   return (
     <>

@@ -14,6 +14,7 @@ import {
   type CompositionItem,
   type StudioId,
 } from './demo-agent-text';
+import { getStudioContentLines } from './demo-content';
 import { ACCOUNT_OPTIONS, COVER_SRC } from './demo-fixtures';
 import { DemoPhone } from './demo-phone';
 import { useReportScreen, type VariantScreenProps } from './demo-screen';
@@ -39,8 +40,9 @@ export const VariantStudio: FC<VariantScreenProps> = ({ onScreenChange }) => {
     () => ({
       title: current.label,
       compositionIds: [itemId],
+      contentLines: getStudioContentLines(itemId, promoOn, sheetOpen),
     }),
-    [current.label, itemId],
+    [current.label, itemId, promoOn, sheetOpen],
   );
   useReportScreen(screen, onScreenChange);
   return (

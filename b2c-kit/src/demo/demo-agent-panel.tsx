@@ -8,28 +8,33 @@ import {
   getScreenAgentText,
   type CompositionId,
 } from './demo-agent-text';
+import { CHANNEL_CONTENT_TEXT, getScreenContentText } from './demo-content';
 import { DemoCopyButton } from './demo-copy-button';
 
 export type DemoAgentPanelProps = {
   screenTitle: string;
   compositionIds: readonly CompositionId[];
+  contentLines: readonly string[];
 };
 
 /**
  * Work panel for every demo tab: channel rules and the blocks on screen.
  */
-export const DemoAgentPanel: FC<DemoAgentPanelProps> = ({ screenTitle, compositionIds }) => {
+export const DemoAgentPanel: FC<DemoAgentPanelProps> = ({
+  screenTitle,
+  compositionIds,
+  contentLines,
+}) => {
   const isSingle = compositionIds.length === 1;
   const firstId = compositionIds[0];
   const screenCopyText = getScreenAgentText(compositionIds);
+  const screenContentText = getScreenContentText(contentLines);
   const screenHeading = isSingle && firstId ? COMPOSITION_META[firstId].label : `На экране: ${screenTitle}`;
-  const screenCopyLabel = isSingle && firstId
-    ? `Скопировать: ${COMPOSITION_META[firstId].label}`
-    : `Скопировать: ${screenTitle}`;
+  const screenName = isSingle && firstId ? COMPOSITION_META[firstId].label : screenTitle;
   return (
     <aside className="studio-agent" aria-label="Данные для команды">
       <p className="studio-agent-lead">
-        Используйте эти данные для вёрстки своих материалов.
+        Скопируйте код для вёрстки или тексты экрана.
       </p>
       <section className="studio-agent-card">
         <div className="studio-agent-head">
@@ -38,10 +43,19 @@ export const DemoAgentPanel: FC<DemoAgentPanelProps> = ({ screenTitle, compositi
               {CHANNEL_AGENT_VIEW.title}
             </Typography.Text>
           </h2>
+        </div>
+        <div className="studio-agent-actions" role="group" aria-label="Копирование правил канала">
           <DemoCopyButton
             text={CHANNEL_AGENT_TEXT}
-            label="Скопировать правила канала"
-            dataTestId="copy-channel"
+            caption="Скопировать код"
+            label="Скопировать код: Правила канала"
+            dataTestId="copy-channel-code"
+          />
+          <DemoCopyButton
+            text={CHANNEL_CONTENT_TEXT}
+            caption="Скопировать тексты"
+            label="Скопировать тексты: Правила канала"
+            dataTestId="copy-channel-content"
           />
         </div>
         <p className="studio-agent-purpose">{CHANNEL_AGENT_VIEW.purpose}</p>
@@ -58,10 +72,19 @@ export const DemoAgentPanel: FC<DemoAgentPanelProps> = ({ screenTitle, compositi
               {screenHeading}
             </Typography.Text>
           </h2>
+        </div>
+        <div className="studio-agent-actions" role="group" aria-label={`Копирование: ${screenName}`}>
           <DemoCopyButton
             text={screenCopyText}
-            label={screenCopyLabel}
-            dataTestId="copy-composition"
+            caption="Скопировать код"
+            label={`Скопировать код: ${screenName}`}
+            dataTestId="copy-composition-code"
+          />
+          <DemoCopyButton
+            text={screenContentText}
+            caption="Скопировать тексты"
+            label={`Скопировать тексты: ${screenName}`}
+            dataTestId="copy-composition-content"
           />
         </div>
         {compositionIds.map((compositionId) => {

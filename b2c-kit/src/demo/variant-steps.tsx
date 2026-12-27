@@ -7,6 +7,7 @@ import { BankCardField } from '../bank-card-field/bank-card-field';
 import { CardImageCover } from '../card-image-cover/card-image-cover';
 import { ProductCoverCard } from '../product-cover-card/product-cover-card';
 import { PromoBlock } from '../promo-block/promo-block';
+import { getStepsContentLines } from './demo-content';
 import { ACCOUNT_OPTIONS, COVER_SRC } from './demo-fixtures';
 import { DemoPhone } from './demo-phone';
 import { useReportScreen, type DemoScreenState, type VariantScreenProps } from './demo-screen';
@@ -25,16 +26,25 @@ export const VariantSteps: FC<VariantScreenProps> = ({ onScreenChange }) => {
   const [sheetOpen, setSheetOpen] = useState(false);
   const screen = useMemo((): DemoScreenState => {
     if (step === 1) {
-      return { title: 'Платёж', compositionIds: ['select', 'bank'] };
+      return {
+        title: 'Платёж',
+        compositionIds: ['select', 'bank'],
+        contentLines: getStepsContentLines(step, promoOn, sheetOpen),
+      };
     }
     if (step === 2) {
       return {
         title: 'Готово',
         compositionIds: sheetOpen ? ['account', 'image', 'sheet'] : ['account', 'image'],
+        contentLines: getStepsContentLines(step, promoOn, sheetOpen),
       };
     }
-    return { title: 'Продукт', compositionIds: ['cover', 'account', 'promo'] };
-  }, [sheetOpen, step]);
+    return {
+      title: 'Продукт',
+      compositionIds: ['cover', 'account', 'promo'],
+      contentLines: getStepsContentLines(step, promoOn, sheetOpen),
+    };
+  }, [promoOn, sheetOpen, step]);
   useReportScreen(screen, onScreenChange);
   const goBack = (): void => {
     setStep((current) => (current - 1) as 0 | 1 | 2);

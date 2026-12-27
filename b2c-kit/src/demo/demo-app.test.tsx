@@ -45,7 +45,7 @@ describe('DemoApp', () => {
     expect(screen.getByRole('heading', { name: 'На экране: Продукт' })).toBeInTheDocument();
   });
 
-  it('copies studio agent text from icon-only buttons without a visible caption', async () => {
+  it('copies labeled channel and screen payloads for code and texts', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
@@ -54,27 +54,37 @@ describe('DemoApp', () => {
     render(<DemoApp />);
     expect(screen.getByRole('heading', { name: 'Правила канала' })).toBeInTheDocument();
     expect(
-      screen.getByText('Нужны агенту на любом экране: какой pin держать и куда класть отличие.'),
+      screen.getByText('Для вёрстки любого экрана: pin Core, тема click и импорты kit.'),
     ).toBeInTheDocument();
+    expect(screen.getByText('Скопируйте код для вёрстки или тексты экрана.')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Обложка продукта' })).toBeInTheDocument();
-    const channelCopy = screen.getByRole('button', { name: 'Скопировать правила канала' });
-    const compositionCopy = screen.getByRole('button', { name: 'Скопировать: Обложка продукта' });
-    expect(channelCopy).toHaveTextContent('');
-    expect(compositionCopy).toHaveTextContent('');
-    expect(channelCopy.querySelector('svg')).not.toBeNull();
-    expect(compositionCopy.querySelector('svg')).not.toBeNull();
-    expect(screen.queryByText('Скопировать')).not.toBeInTheDocument();
-    await userEvent.click(channelCopy);
+    const channelCode = screen.getByRole('button', { name: 'Скопировать код: Правила канала' });
+    const channelContent = screen.getByRole('button', { name: 'Скопировать тексты: Правила канала' });
+    const compositionCode = screen.getByRole('button', { name: 'Скопировать код: Обложка продукта' });
+    expect(channelCode).toHaveTextContent('Скопировать код');
+    expect(channelContent).toHaveTextContent('Скопировать тексты');
+    expect(compositionCode.querySelector('svg')).not.toBeNull();
+    await userEvent.click(channelCode);
     expect(writeText).toHaveBeenCalledWith(
       expect.stringContaining('@alfalab/core-components@50.48.0'),
     );
+    expect(writeText.mock.calls[0]?.[0]).not.toContain('npm run gate');
+    expect(writeText.mock.calls[0]?.[0]).not.toContain('Маршрут отличия');
+    await userEvent.click(channelContent);
+    expect(writeText.mock.calls[1]?.[0]).toContain('click');
+    expect(writeText.mock.calls[1]?.[0]).toContain('bluetint');
     await userEvent.click(screen.getByRole('button', { name: 'Карточка счёта AccountCell' }));
     expect(screen.getByRole('heading', { name: 'Карточка счёта' })).toBeInTheDocument();
-    expect(screen.getByText('Этот блок сейчас в телефоне. Агенту нужен вызов AccountCell.')).toBeInTheDocument();
-    const accountCopy = screen.getByRole('button', { name: 'Скопировать: Карточка счёта' });
-    expect(accountCopy).toHaveTextContent('');
-    await userEvent.click(accountCopy);
+    expect(screen.getByText('Этот блок сейчас в телефоне. Для вёрстки: вызов AccountCell.')).toBeInTheDocument();
+    const accountCode = screen.getByRole('button', { name: 'Скопировать код: Карточка счёта' });
+    await userEvent.click(accountCode);
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining('amountMinor={150000}'));
+    expect(writeText.mock.calls[2]?.[0]).not.toContain('Слой:');
+    expect(writeText.mock.calls[2]?.[0]).not.toContain('Не копировать');
+    await userEvent.click(screen.getByRole('button', { name: 'Скопировать тексты: Карточка счёта' }));
+    expect(writeText.mock.calls[3]?.[0]).toContain('Текущий счёт');
+    expect(writeText.mock.calls[3]?.[0]).toContain('Основной');
+    expect(writeText.mock.calls[3]?.[0]).toContain('1 500 ₽');
   });
 
   it('keeps both work blocks on the retail tab and copies the visible screen', async () => {
@@ -87,13 +97,39 @@ describe('DemoApp', () => {
     render(<DemoApp />);
     expect(screen.getByRole('heading', { name: 'Правила канала' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'На экране: Главная' })).toBeInTheDocument();
-    const channelCopy = screen.getByRole('button', { name: 'Скопировать правила канала' });
-    const screenCopy = screen.getByRole('button', { name: 'Скопировать: Главная' });
-    expect(channelCopy).toHaveTextContent('');
-    expect(screenCopy).toHaveTextContent('');
-    await userEvent.click(screenCopy);
+    await userEvent.click(screen.getByRole('button', { name: 'Скопировать код: Главная' }));
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining('ProductCoverCard'));
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining('ChannelTabBar'));
+    expect(writeText.mock.calls[0]?.[0]).not.toContain('Слой:');
+    expect(writeText.mock.calls[0]?.[0]).not.toContain('Не копировать');
+    await userEvent.click(screen.getByRole('button', { name: 'Скопировать тексты: Главная' }));
+    expect(writeText.mock.calls[1]?.[0]).toContain('Кэшбэк');
+    expect(writeText.mock.calls[1]?.[0]).toContain('Платежи');
+  });
+
+  it('copies applied product-screen data without process notes', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+    window.history.replaceState(null, '', '/?variant=steps');
+    render(<DemoApp />);
+    expect(screen.getByRole('heading', { name: 'На экране: Продукт' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Скопировать код: Продукт' }));
+    expect(writeText.mock.calls[0]?.[0]).toContain('ProductCoverCard');
+    expect(writeText.mock.calls[0]?.[0]).toContain('AccountCell');
+    expect(writeText.mock.calls[0]?.[0]).toContain('PromoBlock');
+    expect(writeText.mock.calls[0]?.[0]).not.toContain('Слой:');
+    expect(writeText.mock.calls[0]?.[0]).not.toContain('Не копировать');
+    expect(writeText.mock.calls[0]?.[0]).not.toContain('Агенту');
+    await userEvent.click(screen.getByRole('button', { name: 'Перейти к платежу' }));
+    expect(screen.getByRole('heading', { name: 'На экране: Платёж' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Скопировать тексты: Платёж' }));
+    expect(writeText.mock.calls[1]?.[0]).toContain('Шаг 2 из 3');
+    expect(writeText.mock.calls[1]?.[0]).toContain('Откуда списать');
+    expect(writeText.mock.calls[1]?.[0]).toContain('Номер карты или счёта');
+    expect(writeText.mock.calls[1]?.[0]).toContain('Проверить перевод');
   });
 
   it('opens a known gallery tab from the query string', () => {

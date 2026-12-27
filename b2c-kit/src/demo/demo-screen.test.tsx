@@ -5,7 +5,7 @@ import { useReportScreen } from './demo-screen';
 import type { FC } from 'react';
 
 const SilentReporter: FC = () => {
-  useReportScreen({ title: 'Тихий экран', compositionIds: ['cover'] });
+  useReportScreen({ title: 'Тихий экран', compositionIds: ['cover'], contentLines: ['Обложка'] });
   return <p>silent</p>;
 };
 

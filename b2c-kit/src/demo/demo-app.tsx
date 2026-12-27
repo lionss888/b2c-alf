@@ -98,7 +98,11 @@ export const DemoApp: FC = () => {
             {variantId === 'studio' ? <VariantStudio onScreenChange={handleScreenChange} /> : null}
             {variantId === 'steps' ? <VariantSteps onScreenChange={handleScreenChange} /> : null}
           </div>
-          <DemoAgentPanel screenTitle={screen.title} compositionIds={screen.compositionIds} />
+          <DemoAgentPanel
+            screenTitle={screen.title}
+            compositionIds={screen.compositionIds}
+            contentLines={screen.contentLines}
+          />
         </div>
       </div>
     </div>

@@ -7,6 +7,7 @@ import { BankCardField } from '../bank-card-field/bank-card-field';
 import { CardImageCover } from '../card-image-cover/card-image-cover';
 import { ProductCoverCard } from '../product-cover-card/product-cover-card';
 import { PromoBlock } from '../promo-block/promo-block';
+import { getFocusContentLines } from './demo-content';
 import { ACCOUNT_OPTIONS, COVER_SRC } from './demo-fixtures';
 import { DemoPhone } from './demo-phone';
 import { useReportScreen, type DemoScreenState, type VariantScreenProps } from './demo-screen';
@@ -34,22 +35,39 @@ export const VariantFocus: FC<VariantScreenProps> = ({ onScreenChange }) => {
   const current = FOCUS_ITEMS.find((item) => item.id === focusId) as (typeof FOCUS_ITEMS)[number];
   const screen = useMemo((): DemoScreenState => {
     if (focusId === 'account') {
-      return { title: current.label, compositionIds: ['account'] };
+      return {
+        title: current.label,
+        compositionIds: ['account'],
+        contentLines: getFocusContentLines(focusId, promoOn, sheetOpen),
+      };
     }
     if (focusId === 'pay') {
-      return { title: current.label, compositionIds: ['select', 'bank'] };
+      return {
+        title: current.label,
+        compositionIds: ['select', 'bank'],
+        contentLines: getFocusContentLines(focusId, promoOn, sheetOpen),
+      };
     }
     if (focusId === 'promo') {
-      return { title: current.label, compositionIds: ['promo'] };
+      return {
+        title: current.label,
+        compositionIds: ['promo'],
+        contentLines: getFocusContentLines(focusId, promoOn, sheetOpen),
+      };
     }
     if (focusId === 'sheet') {
       return {
         title: current.label,
         compositionIds: sheetOpen ? ['sheet', 'account'] : ['sheet'],
+        contentLines: getFocusContentLines(focusId, promoOn, sheetOpen),
       };
     }
-    return { title: current.label, compositionIds: ['cover', 'image'] };
-  }, [current.label, focusId, sheetOpen]);
+    return {
+      title: current.label,
+      compositionIds: ['cover', 'image'],
+      contentLines: getFocusContentLines(focusId, promoOn, sheetOpen),
+    };
+  }, [current.label, focusId, promoOn, sheetOpen]);
   useReportScreen(screen, onScreenChange);
   return (
     <>

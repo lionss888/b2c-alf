@@ -88,4 +88,24 @@ describe('DemoCopyButton', () => {
       unmount();
     }).not.toThrow();
   });
+
+  it('shows a visible caption that names the copied payload', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+    render(
+      <DemoCopyButton
+        text="Платёж"
+        caption="Скопировать тексты"
+        label="Скопировать тексты: Платёж"
+      />,
+    );
+    const copyButton = screen.getByRole('button', { name: 'Скопировать тексты: Платёж' });
+    expect(copyButton).toHaveTextContent('Скопировать тексты');
+    await userEvent.click(copyButton);
+    expect(writeText).toHaveBeenCalledWith('Платёж');
+    expect(screen.getByRole('button', { name: 'Скопировано' })).toHaveTextContent('Скопировано');
+  });
 });

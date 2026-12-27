@@ -1,4 +1,5 @@
 import { useEffect, useState, type FC } from 'react';
+import { Button } from '@alfalab/core-components/button';
 import { IconButton } from '@alfalab/core-components/icon-button';
 import { copyTextToClipboard } from './demo-copy-text';
 import { CopiedIcon, CopyIcon } from './demo-icons';
@@ -8,16 +9,18 @@ const COPIED_RESET_MS = 1600;
 export type DemoCopyButtonProps = {
   text: string;
   label: string;
+  caption?: string;
   copiedLabel?: string;
   dataTestId?: string;
 };
 
 /**
- * Icon-only copy control. Visible caption is forbidden.
+ * Copy control. A visible caption is shown when the operator needs the payload name.
  */
 export const DemoCopyButton: FC<DemoCopyButtonProps> = ({
   text,
   label,
+  caption,
   copiedLabel = 'Скопировано',
   dataTestId = 'demo-copy',
 }) => {
@@ -39,9 +42,27 @@ export const DemoCopyButton: FC<DemoCopyButtonProps> = ({
       setIsCopied(true);
     }
   };
+  const accessibleName = isCopied ? copiedLabel : label;
+  if (caption) {
+    return (
+      <Button
+        aria-label={accessibleName}
+        className="studio-copy"
+        view="secondary"
+        size={32}
+        leftAddons={isCopied ? <CopiedIcon /> : <CopyIcon />}
+        onClick={() => {
+          void handleCopy();
+        }}
+        dataTestId={dataTestId}
+      >
+        {isCopied ? copiedLabel : caption}
+      </Button>
+    );
+  }
   return (
     <IconButton
-      aria-label={isCopied ? copiedLabel : label}
+      aria-label={accessibleName}
       className="studio-copy"
       icon={isCopied ? <CopiedIcon /> : <CopyIcon />}
       view="transparent"

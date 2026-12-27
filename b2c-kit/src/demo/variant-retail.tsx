@@ -8,6 +8,7 @@ import { BankCardField } from '../bank-card-field/bank-card-field';
 import { CardImageCover } from '../card-image-cover/card-image-cover';
 import { ProductCoverCard } from '../product-cover-card/product-cover-card';
 import { PromoBlock } from '../promo-block/promo-block';
+import { getRetailContentLines } from './demo-content';
 import { ACCOUNT_OPTIONS, COVER_SRC } from './demo-fixtures';
 import { HomeTabIcon, MoreTabIcon, PayTabIcon } from './demo-icons';
 import { DemoPhone } from './demo-phone';
@@ -32,16 +33,25 @@ export const VariantRetail: FC<VariantScreenProps> = ({ onScreenChange }) => {
   const title = tabId === 'pay' ? 'Платежи' : tabId === 'more' ? 'Ещё' : 'Главная';
   const screen = useMemo((): DemoScreenState => {
     if (tabId === 'pay') {
-      return { title, compositionIds: ['select', 'bank', 'tabbar'] };
+      return {
+        title,
+        compositionIds: ['select', 'bank', 'tabbar'],
+        contentLines: getRetailContentLines(tabId, promoOn, sheetOpen),
+      };
     }
     if (tabId === 'more') {
       return {
         title,
         compositionIds: sheetOpen ? ['image', 'sheet', 'select', 'tabbar'] : ['image', 'tabbar'],
+        contentLines: getRetailContentLines(tabId, promoOn, sheetOpen),
       };
     }
-    return { title, compositionIds: ['cover', 'account', 'promo', 'tabbar'] };
-  }, [sheetOpen, tabId, title]);
+    return {
+      title,
+      compositionIds: ['cover', 'account', 'promo', 'tabbar'],
+      contentLines: getRetailContentLines(tabId, promoOn, sheetOpen),
+    };
+  }, [promoOn, sheetOpen, tabId, title]);
   useReportScreen(screen, onScreenChange);
   return (
     <>

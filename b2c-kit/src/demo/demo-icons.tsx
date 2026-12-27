@@ -98,7 +98,7 @@ export const StepsTabIcon: FC = () => (
 );
 
 /**
- * Clipboard glyph for the icon-only copy control.
+ * Clipboard glyph for the copy control.
  */
 export const CopyIcon: FC = () => (
   <svg {...iconProps}>
