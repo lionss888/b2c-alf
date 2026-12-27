@@ -6,7 +6,7 @@ Skill Core не копировать. Props контрола брать из ski
 
 ## Короткий контракт
 
-- B2C рядом с Core, не вместо Core.
+- B2C часть Core, B2C модуль Core.
 - Pin: `@alfalab/core-components@50.48.0`, themes `15.2.2`, vars `11.6.1`.
 - Тема страницы: `click`. Палитра: `bluetint`. Одна тема и одна палитра.
 - Пути pin `50.48.0`: `@alfalab/core-components-themes/click.css`, `@alfalab/core-components-vars/bundle/click.css`.
@@ -21,4 +21,6 @@ Skill Core не копировать. Props контрола брать из ski
 - `CDNIcon` в kit и на экранах канала запрещён. Совет skill Core про имя иконки с бэкенда для канала не действует.
 - Приёмка правки kit: `npm run gate`. `npm test` сам по себе gate не заменяет.
 
-Клон Core только читать. Этот репозиторий Core не форкает.
+Клон Core только читать. 
+
+### Этот репозиторий Core не форкает.
