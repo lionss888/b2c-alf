@@ -139,15 +139,6 @@ npm run gate
 
 Порядок: `format:check` → `lint` → `lint:css` → `typecheck` → `test:coverage` (100%) → `test:a11y` → `build` → `dist:check`. `npm test` сам по себе gate не заменяет. Demo smoke и consumer fixture идут отдельными CI jobs. После gate человек сверяет demo с макетом.
 
-### Стоп
 
-Остановиться и сказать, чего не хватает, если дальше нужно:
 
-- скопировать исходники Core или сделать второй Button / NavigationBar / AccountSelect
-- поставить вторую тему или палитру
-- выдумать пакет `airbar`, mixin `click` или «вид B2C» без макета
-- объявить 13 пробелов темы `click` закрытыми
-- поставить `CDNIcon` на экран канала
-- писать в исходники Core
-
-Airbar не реализован. `tab-bar-island`
+#### [i]Airbar не реализован. `tab-bar-island`
