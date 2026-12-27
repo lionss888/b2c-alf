@@ -7,6 +7,8 @@ import {
   CLICK_THEME_NAME,
   CLICK_VARS_IMPORT,
   CORE_COMPONENTS_PIN,
+  CORE_CONFIG_PIN,
+  CORE_STACK_CONTEXT_PIN,
   CORE_THEMES_PIN,
   CORE_VARS_PIN,
 } from './click-theme';
@@ -22,9 +24,15 @@ describe('click theme shell', () => {
     expect(packageJson.peerDependencies['@alfalab/core-components']).toBe(CORE_COMPONENTS_PIN);
     expect(packageJson.peerDependencies['@alfalab/core-components-themes']).toBe(CORE_THEMES_PIN);
     expect(packageJson.peerDependencies['@alfalab/core-components-vars']).toBe(CORE_VARS_PIN);
+    expect(packageJson.peerDependencies['@alfalab/core-components-config']).toBe(CORE_CONFIG_PIN);
+    expect(packageJson.peerDependencies['@alfalab/core-components-stack-context']).toBe(
+      CORE_STACK_CONTEXT_PIN,
+    );
     expect(packageJson.dependencies?.['@alfalab/core-components']).toBeUndefined();
     expect(packageJson.dependencies?.['@alfalab/core-components-themes']).toBeUndefined();
     expect(packageJson.dependencies?.['@alfalab/core-components-vars']).toBeUndefined();
+    expect(packageJson.dependencies?.['@alfalab/core-components-config']).toBeUndefined();
+    expect(packageJson.dependencies?.['@alfalab/core-components-stack-context']).toBeUndefined();
     expect(CLICK_THEME_NAME).toBe('click');
     expect(CLICK_PALETTE_NAME).toBe('bluetint');
     expect(CLICK_VARS_IMPORT).toBe('@alfalab/core-components-vars/bundle/click.css');

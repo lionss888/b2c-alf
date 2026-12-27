@@ -63,6 +63,8 @@ winget install Docker.DockerDesktop
 - `@alfalab/core-components@50.48.0`
 - `@alfalab/core-components-themes@15.2.2`
 - `@alfalab/core-components-vars@11.6.1`
+- `@alfalab/core-components-config@1.1.0`
+- `@alfalab/core-components-stack-context@1.0.1`
 - тема страницы: `click`
 - палитра: `bluetint` через бандл `click.css`
 
@@ -100,10 +102,11 @@ Gate идёт по порядку и останавливается на пер�
 1. `npm run typecheck` — типы исходников, тестов и demo.
 2. `npm run test:coverage` — unit и покрытие 100% по statements, branches, functions, lines.
 3. `npm run build` — типы пакета и `dist`.
+4. `npm run test:demo` — smoke demo в Chromium и WebKit.
 
-В unit уже входят контракты канала: точный pin, запрет `CDNIcon`, композиции потребляют Core, airbar остаётся открытым вопросом.
+В unit уже входят контракты канала: точный pin, запрет `CDNIcon`, запрет копирования исходников Core, allowlist хардкода стилей, композиции потребляют Core, airbar остаётся открытым вопросом.
 
-`npm test` — быстрый прогон unit без покрытия. Приёмка правки kit — зелёный `npm run gate`. Demo в браузере проверяют отдельно: тема `click` и палитра `bluetint` на `http://localhost:5173`.
+`npm test` — быстрый прогон unit без покрытия. Приёмка правки kit — зелёный `npm run gate`. `npm run test:demo` проверяет поведение demo в браузере. Человек по-прежнему смотрит тему `click`, палитру `bluetint` и макет на `http://localhost:5173`.
 
 Человек после gate смотрит маршрут отличия, макет и открытые вопросы. Gate не закрывает 13 пробелов темы `click` и не объявляет airbar готовым.
 

@@ -3,6 +3,8 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   CORE_COMPONENTS_PIN,
+  CORE_CONFIG_PIN,
+  CORE_STACK_CONTEXT_PIN,
   CORE_THEMES_PIN,
   CORE_VARS_PIN,
 } from '../channel-theme/click-theme';
@@ -12,6 +14,8 @@ const CORE_PIN_PACKAGES = {
   '@alfalab/core-components': CORE_COMPONENTS_PIN,
   '@alfalab/core-components-themes': CORE_THEMES_PIN,
   '@alfalab/core-components-vars': CORE_VARS_PIN,
+  '@alfalab/core-components-config': CORE_CONFIG_PIN,
+  '@alfalab/core-components-stack-context': CORE_STACK_CONTEXT_PIN,
 } as const;
 const FLOATING_PIN = /[\^~]|latest/;
 
@@ -30,13 +34,14 @@ const readKitFile = (relativePath: string): string =>
   readFileSync(resolve(kitRoot, relativePath), 'utf8');
 
 describe('kit quality gate', () => {
-  it('names the gate as typecheck, coverage unit, then package build', () => {
+  it('names the gate as typecheck, coverage unit, package build, then demo smoke', () => {
     const packageJson = readPackageJson();
     expect(packageJson.scripts.typecheck).toBe('tsc -p tsconfig.json --noEmit');
     expect(packageJson.scripts['test:coverage']).toBe('vitest run --coverage');
     expect(packageJson.scripts.build).toBe('tsc -p tsconfig.build.json && vite build');
+    expect(packageJson.scripts['test:demo']).toBe('playwright test');
     expect(packageJson.scripts.gate).toBe(
-      'npm run typecheck && npm run test:coverage && npm run build',
+      'npm run typecheck && npm run test:coverage && npm run build && npm run test:demo',
     );
   });
 

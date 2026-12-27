@@ -129,7 +129,7 @@ Skill Core внутрь skill канала не копировать.
 npm run gate
 ```
 
-Порядок: `typecheck` → `test:coverage` (100%) → `build`. `npm test` сам по себе gate не заменяет. Demo в браузере проверять отдельно.
+Порядок: `typecheck` → `test:coverage` (100%) → `build` → `test:demo`. `npm test` сам по себе gate не заменяет. После smoke человек сверяет demo с макетом.
 
 ### Стоп
 

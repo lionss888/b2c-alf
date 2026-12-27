@@ -1,20 +1,13 @@
 import '@testing-library/jest-dom/vitest';
+import { afterEach, beforeEach } from 'vitest';
+import { installTestViewport, resetTestViewport } from './viewport';
 
-const MATCH_MEDIA_QUERY = '(min-width: 1024px)';
+installTestViewport();
 
-Object.defineProperty(window, 'matchMedia', {
-  writable: true,
-  value: (query: string): MediaQueryList => {
-    const matches = query === MATCH_MEDIA_QUERY ? false : false;
-    return {
-      matches,
-      media: query,
-      onchange: null,
-      addListener: (): void => undefined,
-      removeListener: (): void => undefined,
-      addEventListener: (): void => undefined,
-      removeEventListener: (): void => undefined,
-      dispatchEvent: (): boolean => false,
-    };
-  },
+beforeEach(() => {
+  resetTestViewport();
+});
+
+afterEach(() => {
+  resetTestViewport();
 });

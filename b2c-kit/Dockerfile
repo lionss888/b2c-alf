@@ -4,6 +4,7 @@ WORKDIR /b2c-kit
 
 COPY package.json package-lock.json ./
 RUN npm ci
+RUN npx playwright install --with-deps chromium webkit
 
 COPY . .
 

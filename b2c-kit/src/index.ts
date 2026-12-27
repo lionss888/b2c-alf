@@ -6,6 +6,8 @@ export {
   CLICK_THEME_NAME,
   CLICK_VARS_IMPORT,
   CORE_COMPONENTS_PIN,
+  CORE_CONFIG_PIN,
+  CORE_STACK_CONTEXT_PIN,
   CORE_THEMES_PIN,
   CORE_VARS_PIN,
 } from './channel-theme/click-theme';

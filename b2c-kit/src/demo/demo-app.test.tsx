@@ -3,10 +3,12 @@ import { resolve } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { PHONE_VIEWPORT, setTestViewport } from '../test/viewport';
 import { DemoApp } from './demo-app';
 
 describe('DemoApp', () => {
   beforeEach(() => {
+    setTestViewport(PHONE_VIEWPORT);
     window.history.replaceState(null, '', '/');
   });
 

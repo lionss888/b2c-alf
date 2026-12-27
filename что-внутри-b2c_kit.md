@@ -4,7 +4,7 @@
 
 - как запустить: [`b2c-kit/README.md`](b2c-kit/README.md)
 - demo поднимается локально или через Docker: [`b2c-kit/README.md`](b2c-kit/README.md)
-- контроль качества kit: `npm run gate` из папки [`b2c-kit`](b2c-kit/README.md)
+- контроль качества kit: `npm run gate` из папки [`b2c-kit`](b2c-kit/README.md), включая smoke demo
 - как подключить в своё приложение: [`мастер-подключения.md`](мастер-подключения.md)
 - pin и зависимости: [`b2c-kit/package.json`](b2c-kit/package.json)
 - исходники: [`b2c-kit/src/index.ts`](b2c-kit/src/index.ts)

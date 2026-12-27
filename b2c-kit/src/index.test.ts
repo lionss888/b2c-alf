@@ -9,6 +9,8 @@ import {
   CLICK_THEME_NAME,
   CLICK_VARS_IMPORT,
   CORE_COMPONENTS_PIN,
+  CORE_CONFIG_PIN,
+  CORE_STACK_CONTEXT_PIN,
   CORE_THEMES_PIN,
   CORE_VARS_PIN,
   CardImageCover,
@@ -28,6 +30,8 @@ describe('public kit contract', () => {
     expect(CORE_COMPONENTS_PIN).toBe('50.48.0');
     expect(CORE_THEMES_PIN).toBe('15.2.2');
     expect(CORE_VARS_PIN).toBe('11.6.1');
+    expect(CORE_CONFIG_PIN).toBe('1.1.0');
+    expect(CORE_STACK_CONTEXT_PIN).toBe('1.0.1');
     expect(CLICK_VARS_IMPORT).toContain('click.css');
     expect(CLICK_THEME_IMPORT).toContain('click.css');
     expect(AIRBAR_OPEN_QUESTION).toContain('airbar');

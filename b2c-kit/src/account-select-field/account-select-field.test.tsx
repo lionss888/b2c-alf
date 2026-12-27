@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { assertCoreImport } from '../test/assert-core-import';
+import { PHONE_VIEWPORT, setTestViewport } from '../test/viewport';
 import { AccountSelectField } from './account-select-field';
 
 const options = [
@@ -42,6 +43,8 @@ describe('AccountSelectField', () => {
   });
 
   it('lets the Core account select shrink to the phone width', () => {
+    setTestViewport(PHONE_VIEWPORT);
+    expect(window.innerWidth).toBe(PHONE_VIEWPORT.width);
     const { container } = render(
       <AccountSelectField options={options} selected="acc-1" onChange={vi.fn()} />,
     );
