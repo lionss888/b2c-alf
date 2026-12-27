@@ -12,7 +12,7 @@
 
 Рядом зафиксированы правила канала для людей и skill для агентов. Storybook Core остаётся каталогом контролов: https://core-ds.github.io/core-components/master/
 
-Отдельно найдена дыра в `CDNIcon`: контрол скачивает SVG и вставляет разметку в страницу. В kit стоит санитайзер `sanitizeSvgMarkup`. Починка самого контрола лежит заявкой в Core: санитайз SVG, проверка HTTP-статуса, без вставки сырой разметки. Пока опубликованный pin `50.48.0` этой правки не содержит, `CDNIcon` на экран канала не ставится.
+Отдельно найдена дыра в `CDNIcon`: контрол скачивает SVG и вставляет разметку в страницу. В kit стоит санитайзер `sanitizeSvgMarkup`. Починка самого контрола — код CDNIcon: санитайз SVG, проверка HTTP-статуса, без вставки сырой разметки. Пока опубликованный pin `50.48.0` этой правки не содержит, `CDNIcon` на экран канала не ставится.
 
 В Figma показан конструктор экранов. Слоты остаются сменными: Header, Intro, блоки Main, Footer. Дефолтная замена уже на Core и B2C kit.
 
@@ -27,14 +27,14 @@ Kit закрывает сценарии розницы поверх Core. Есл
 | [`README.md`](README.md) | Этот файл: что сделано и карта репозитория | человек и агент |
 | [`правила-канала-b2c.md`](правила-канала-b2c.md) | Канон канала: pin, тема, маршрут отличия, запреты | человек и агент |
 | [`мастер-подключения.md`](мастер-подключения.md) | Пошагово: demo, pin Core, первая композиция в своём приложении | разработчик |
-| [`что-внутри.md`](что-внутри.md) | Короткая карта папки kit и заявки `CDNIcon` | человек |
+| [`что-внутри-b2c_kit.md`](что-внутри-b2c_kit.md) | Короткая карта папки kit и кода CDNIcon | человек |
 | [`b2c-kit/`](b2c-kit/README.md) | Прототип розничных композиций, demo, тесты, gate | разработчик |
 | [`b2c-kit/README.md`](b2c-kit/README.md) | Как запустить kit, pin, композиции, иконки | человек |
 | [`b2c-kit/RULES.md`](b2c-kit/RULES.md) | Тот же канон канала внутри пакета kit | человек и агент |
 | [`b2c-kit/AGENTS.md`](b2c-kit/AGENTS.md) | Короткий контракт для агента в IDE | агент |
 | [`b2c-kit/.agents/skills/b2c-channel/SKILL.md`](b2c-kit/.agents/skills/b2c-channel/SKILL.md) | Skill канала для агента | агент |
 | [`b2c-kit/src/index.ts`](b2c-kit/src/index.ts) | Публичные экспорты kit | разработчик и агент |
-| [`заявка-cdn-icon/`](заявка-cdn-icon/README.md) | Код правки `CDNIcon` для Core | команда Core |
+| [`код-CDNIcon/`](код-CDNIcon/README.md) | Код CDNIcon | команда Core |
 
 В репозитории нет исходников Core, публикации npm банка, готовой Figma-библиотеки B2C и пакета `airbar`.
 
@@ -53,14 +53,14 @@ npm run dev
 Demo: `http://localhost:5173`. На странице тема `click` и палитра `bluetint`.
 
 4. Если нужно подключить kit в своё приложение — [`мастер-подключения.md`](мастер-подключения.md).
-5. Если нужно посмотреть правку `CDNIcon` — [`заявка-cdn-icon/README.md`](заявка-cdn-icon/README.md).
+5. Если нужно посмотреть код CDNIcon — [`код-CDNIcon/README.md`](код-CDNIcon/README.md).
 
 ## Что открыть дальше
 
 1. Правила канала: [`правила-канала-b2c.md`](правила-канала-b2c.md)
 2. Иконки и `CDNIcon`: раздел «Иконки» в [`b2c-kit/README.md`](b2c-kit/README.md)
-3. Заявка с кодом правки `CDNIcon`: [`заявка-cdn-icon/README.md`](заявка-cdn-icon/README.md)
-4. Прототип kit: [`b2c-kit/README.md`](b2c-kit/README.md). Что лежит в папке: [`что-внутри.md`](что-внутри.md)
+3. Код CDNIcon: [`код-CDNIcon/README.md`](код-CDNIcon/README.md)
+4. Прототип kit: [`b2c-kit/README.md`](b2c-kit/README.md). Что лежит в папке: [`что-внутри-b2c_kit.md`](что-внутри-b2c_kit.md)
 5. Подключить kit в своём приложении: [`мастер-подключения.md`](мастер-подключения.md)
 6. Конструктор в Figma: https://www.figma.com/design/XW4ij2XlsfovsXqkWE7etY/16_17-12-26?node-id=107-559
 7. Дефолты слотов: https://www.figma.com/design/XW4ij2XlsfovsXqkWE7etY/16_17-12-26?node-id=164-137
@@ -113,7 +113,7 @@ Skill Core внутрь skill канала не копировать.
 - `CDNIcon` в kit и на экранах канала не использовать, пока pin не содержит исправленный контрол
 - Локальный SVG или текстовая метка
 - Строка SVG проходит `sanitizeSvgMarkup`
-- Код правки контрола: [`заявка-cdn-icon/`](заявка-cdn-icon/README.md)
+- Код CDNIcon: [`код-CDNIcon/`](код-CDNIcon/README.md)
 
 ### Приёмка kit
 

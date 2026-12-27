@@ -112,7 +112,7 @@ Skill Core советует `CDNIcon`, когда имя иконки прихо
 - иконка, зашитая в код: локальный SVG композиции или текстовая метка;
 - строка SVG перед использованием проходит `sanitizeSvgMarkup`;
 - свой `baseUrl` и имя иконки с бэкенда — отдельное решение безопасности, не настройка вида;
-- починка самого контрола `CDNIcon` — заявка в Core с санитайзером и проверкой HTTP-статуса, не форк kit.
+- код CDNIcon: санитайзер и проверка HTTP-статуса, не форк kit.
 
 `@alfalab/icons-glyph` в зависимости kit эта волна не добавляет.
 
@@ -167,6 +167,6 @@ Skill Core советует `CDNIcon`, когда имя иконки прихо
 ## Что открыть дальше
 
 1. Иконки и `CDNIcon`: раздел «Иконки» в [`b2c-kit/README.md`](b2c-kit/README.md)
-2. Заявка с кодом правки `CDNIcon`: [`заявка-cdn-icon/README.md`](заявка-cdn-icon/README.md)
+2. Код CDNIcon: [`код-CDNIcon/README.md`](код-CDNIcon/README.md)
 3. Прототип kit: [`b2c-kit/README.md`](b2c-kit/README.md)
 4. Карта репозитория: [`README.md`](README.md)
